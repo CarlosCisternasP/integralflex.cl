@@ -42,9 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const out = await res.json().catch(() => ({}));
         if (res.ok) {
-          status.textContent = '✓ Mensaje enviado. Te contactaremos pronto.';
+          status.textContent = data.tipo === 'prueba'
+            ? '✓ Solicitud recibida. Crearemos tu contacto y te enviaremos por correo el acceso a tu versión de prueba.'
+            : '✓ Mensaje enviado. Te contactaremos pronto.';
           status.classList.add('ok');
           form.reset();
+          if (window.__ifxTrial) window.__ifxTrial.clearTrial();
         } else {
           status.textContent = out.error || 'No se pudo enviar. Intenta nuevamente o escríbenos a contacto@integralflex.cl';
           status.classList.add('err');

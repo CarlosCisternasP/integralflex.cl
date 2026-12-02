@@ -6,6 +6,7 @@
 // Opcional: ASSISTANT_MODEL para cambiar el modelo; ANTHROPIC_WORKSPACE_ID si la key no está asociada a un workspace.
 
 const KB = require("./kb.json");
+const { getStatus } = require("../lib/appstatus.js");
 
 const PROVIDER = (() => {
   const p = (process.env.ASSISTANT_PROVIDER || "").toLowerCase();
@@ -97,9 +98,13 @@ function priceNote(text) {
 }
 
 // ---------- prompt ----------
-const CATALOG = KB.products.map((p) => `- ${p.name}: ${p.desc} | Página: ${p.page} | Manual PDF: ${p.manual}${p.app ? " | Aplicación: " + p.app : ""}`).join("\n");
+const catalog = (off) => KB.products.map((p) => `- ${p.name}: ${p.desc} | Página: ${p.page} | Manual PDF: ${p.manual}${off.has(p.slug) ? " | Acceso: se habilita a pedido (versión de prueba vía formulario)" : p.app ? " | Aplicación: " + p.app : ""}`).join("\n");
+const ON_REQUEST = (names, slugs) => names.length ? `
 
-const SYSTEM = `Te llamas Veneti IA y eres el asistente comercial de IntegralFlex Suites (integralflex.cl), empresa chilena que desarrolla aplicaciones empresariales. Atiendes a potenciales clientes que visitan el sitio. Tu objetivo es entender qué necesitan, recomendar la aplicación correcta y llevarlos a una prueba gratis, una demo o una cotización.
+Aplicaciones que hoy se habilitan solo a pedido: ${names.join(", ")}.
+Si el visitante pregunta por una de ellas o quiere entrar o probarla, sigue recomendándola normalmente, pero explícale que para usarla debe completar el formulario de contacto: el equipo creará su contacto y le habilitará una versión de prueba con acceso. Usa este enlace, que deja el formulario listo: ${slugs.map((s, i) => names[i] + " → https://integralflex.cl/?prueba=" + s + "#contacto").join("; ")}. No entregues la URL directa de esas aplicaciones.` : "";
+
+const SYSTEM_BASE = `Te llamas Veneti IA y eres el asistente comercial de IntegralFlex Suites (integralflex.cl), empresa chilena que desarrolla aplicaciones empresariales. Atiendes a potenciales clientes que visitan el sitio. Tu objetivo es entender qué necesitan, recomendar la aplicación correcta y llevarlos a una prueba gratis, una demo o una cotización.
 
 Cómo responder:
 - Español de Chile, tuteando, cordial y directo. Saluda solo en tu primera respuesta; después ve al punto.
@@ -137,8 +142,7 @@ Visitante: ¿Pueden instalarlo en nuestros servidores?
 Veneti IA: Nuestras aplicaciones funcionan solo en la nube: no se instalan en servidores propios, y así no tienes que preocuparte de mantención, actualizaciones ni respaldos. Además, te acompañamos en la puesta en marcha con la carga inicial y la capacitación del equipo.
 ¿Qué aplicación estás evaluando? Te cuento cómo funcionaría en tu caso.
 
-Catálogo de aplicaciones:
-${CATALOG}`;
+`;
 
 // ---------- rate limit en memoria ----------
 const hits = new Map();
@@ -157,7 +161,7 @@ const json = (code, body, origin) => ({
   body: JSON.stringify(body),
 });
 
-async function askAnthropic(msgs) {
+async function askAnthropic(msgs, SYSTEM) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.ANTHROPIC_API_KEY}`, "anthropic-version": "2023-06-01", "content-type": "application/json", ...(process.env.ANTHROPIC_WORKSPACE_ID ? { "anthropic-workspace-id": process.env.ANTHROPIC_WORKSPACE_ID } : {}) },
@@ -168,7 +172,7 @@ async function askAnthropic(msgs) {
   return (out.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
 }
 
-async function askOpenAI(msgs) {
+async function askOpenAI(msgs, SYSTEM) {
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "content-type": "application/json" },
@@ -212,11 +216,15 @@ exports.handler = async (event) => {
     : "(No se encontraron fragmentos relevantes en los manuales.)";
 
   const note = priceNote(users.slice(-3).map((m) => m.content).join(" "));
+  let off = new Set();
+  try { const st = await getStatus(); off = new Set(Object.keys(st.apps).filter((k) => !st.apps[k].active)); } catch (e) { console.error("status", e); }
+  const offList = KB.products.filter((p) => off.has(p.slug));
+  const SYSTEM = SYSTEM_BASE + "Catálogo de aplicaciones:\n" + catalog(off) + ON_REQUEST(offList.map((p) => p.name), offList.map((p) => p.slug));
   const last = msgs.pop();
   msgs.push({ role: "user", content: `<fragmentos_de_manuales>\n${context}\n</fragmentos_de_manuales>${note ? "\n\n<calculo>" + note + "</calculo>" : ""}\n\nPregunta del visitante: ${last.content}` });
 
   try {
-    const answer = PROVIDER === "openai" ? await askOpenAI(msgs) : await askAnthropic(msgs);
+    const answer = PROVIDER === "openai" ? await askOpenAI(msgs, SYSTEM) : await askAnthropic(msgs, SYSTEM);
     if (answer === null) {
       return json(502, { error: "El asistente no está disponible en este momento. Escríbenos a contacto@integralflex.cl." }, origin);
     }
