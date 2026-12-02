@@ -9,7 +9,7 @@ const TTL_MS = 3 * 60 * 1000;
 const SKIP = new Set(["surfbigc"]);
 // Apps marcadas a mano como "a pedido" aunque su URL responda (p. ej. alojadas fuera del servidor).
 // También se pueden indicar en Netlify con la variable APPS_A_PEDIDO="marketflex,otra".
-const FORCED_OFF = new Set(["marketflex", ...String(process.env.APPS_A_PEDIDO || "").split(",").map((s) => s.trim()).filter(Boolean)]);
+const FORCED_OFF = new Set([...String(process.env.APPS_A_PEDIDO || "").split(",").map((s) => s.trim()).filter(Boolean)]);
 
 const APPS = KB.products.filter((p) => p.app && !SKIP.has(p.slug)).map((p) => ({ slug: p.slug, name: p.name, url: p.app }));
 
