@@ -5,14 +5,18 @@ const KB = require("../functions/kb.json");
 
 const TIMEOUT_MS = 6000;
 const TTL_MS = 3 * 60 * 1000;
-// Apps que no se revisan (gratuitas o externas) y siempre se muestran normales
-const SKIP = new Set(["surfbigc", "marketflex"]);
+// Apps que no se revisan (gratuitas) y siempre se muestran normales
+const SKIP = new Set(["surfbigc"]);
+// Apps marcadas a mano como "a pedido" aunque su URL responda (p. ej. alojadas fuera del servidor).
+// También se pueden indicar en Netlify con la variable APPS_A_PEDIDO="marketflex,otra".
+const FORCED_OFF = new Set(["marketflex", ...String(process.env.APPS_A_PEDIDO || "").split(",").map((s) => s.trim()).filter(Boolean)]);
 
 const APPS = KB.products.filter((p) => p.app && !SKIP.has(p.slug)).map((p) => ({ slug: p.slug, name: p.name, url: p.app }));
 
 let cache = null;
 
-async function probe(url) {
+async function probe(url, slug) {
+  if (FORCED_OFF.has(slug)) return { active: false, code: "a-pedido" };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
@@ -27,7 +31,7 @@ async function probe(url) {
 
 async function getStatus() {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.data;
-  const results = await Promise.all(APPS.map(async (a) => ({ ...a, ...(await probe(a.url)) })));
+  const results = await Promise.all(APPS.map(async (a) => ({ ...a, ...(await probe(a.url, a.slug)) })));
   const data = { checked: new Date().toISOString(), apps: {} };
   results.forEach((r) => (data.apps[r.slug] = { name: r.name, url: r.url, active: r.active, code: r.code }));
   cache = { at: Date.now(), data };
