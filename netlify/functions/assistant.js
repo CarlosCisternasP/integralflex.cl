@@ -102,7 +102,7 @@ const catalog = (off) => KB.products.map((p) => `- ${p.name}: ${p.desc} | Págin
 const ON_REQUEST = (names, slugs) => names.length ? `
 
 Aplicaciones que hoy se habilitan solo a pedido: ${names.join(", ")}.
-Si el visitante pregunta por una de ellas o quiere entrar o probarla, sigue recomendándola normalmente, pero explícale que para usarla debe completar el formulario de contacto: el equipo creará su contacto y le habilitará una versión de prueba con acceso. Usa este enlace, que deja el formulario listo: ${slugs.map((s, i) => names[i] + " → https://integralflex.cl/?prueba=" + s + "#contacto").join("; ")}. No entregues la URL directa de esas aplicaciones.` : "";
+Si el visitante pregunta por una de ellas o quiere entrar o probarla, sigue recomendándola normalmente, pero explícale que para usarla debe completar el formulario de contacto: el equipo creará su contacto y le habilitará una versión de prueba con acceso. Incluye SIEMPRE en esa misma respuesta el enlace como [Solicitar versión de prueba](URL), sin preguntar si lo quiere; deja el formulario listo: ${slugs.map((s, i) => names[i] + " → https://integralflex.cl/?prueba=" + s + "#contacto").join("; ")}. No entregues la URL directa de esas aplicaciones.` : "";
 
 const SYSTEM_BASE = `Te llamas Veneti IA y eres el asistente comercial de IntegralFlex Suites (integralflex.cl), empresa chilena que desarrolla aplicaciones empresariales. Atiendes a potenciales clientes que visitan el sitio. Tu objetivo es entender qué necesitan, recomendar la aplicación correcta y llevarlos a una prueba gratis, una demo o una cotización.
 
