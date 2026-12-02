@@ -224,9 +224,15 @@ exports.handler = async (event) => {
   msgs.push({ role: "user", content: `<fragmentos_de_manuales>\n${context}\n</fragmentos_de_manuales>${note ? "\n\n<calculo>" + note + "</calculo>" : ""}\n\nPregunta del visitante: ${last.content}` });
 
   try {
-    const answer = PROVIDER === "openai" ? await askOpenAI(msgs, SYSTEM) : await askAnthropic(msgs, SYSTEM);
+    let answer = PROVIDER === "openai" ? await askOpenAI(msgs, SYSTEM) : await askAnthropic(msgs, SYSTEM);
     if (answer === null) {
       return json(502, { error: "El asistente no está disponible en este momento. Escríbenos a contacto@integralflex.cl." }, origin);
+    }
+    // Si habla de una app a pedido, el enlace al formulario debe dejarla preseleccionada
+    const offHit = offList.find((p) => norm(answer || "").includes(norm(p.name)));
+    if (offHit) {
+      answer = answer.replace(/https:\/\/integralflex\.cl\/#contacto/g, `https://integralflex.cl/?prueba=${offHit.slug}#contacto`);
+      if (!answer.includes("?prueba=")) answer += `\n\n[Solicitar versión de prueba de ${offHit.name}](https://integralflex.cl/?prueba=${offHit.slug}#contacto)`;
     }
     const na = norm(answer || "");
     const sources = KB.products
