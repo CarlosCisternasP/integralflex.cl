@@ -1872,3 +1872,26 @@ main > section:nth-of-type(even):not(.hero):not(.phero):not(.cta) {
 .stage-shots.cols-4{grid-template-columns:repeat(4,1fr)}
 .stage-shots.single{max-width:66%}
 @media (max-width:980px){.stage-shots.cols-4{grid-template-columns:repeat(2,1fr)}.stage-shots.single{max-width:none}}
+
+/* ===== Servicio: diseño y desarrollo web ===== */
+.webdev{padding:88px 0;background:linear-gradient(180deg,#fff 0%,var(--tint) 100%)}
+.webdev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
+.webdev-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px;box-shadow:var(--depth-4);transition:transform .2s,box-shadow .2s}
+.webdev-card:hover{transform:translateY(-3px);box-shadow:var(--depth-16)}
+.webdev-ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--azure),var(--azure-dark));margin-bottom:14px}
+.webdev-card:nth-child(2) .webdev-ic{background:linear-gradient(135deg,#107c10,#0b6a0b)}
+.webdev-card:nth-child(3) .webdev-ic{background:linear-gradient(135deg,#ca5010,#a33f0b)}
+.webdev-card:nth-child(4) .webdev-ic{background:linear-gradient(135deg,#5c2e91,#3b1d5e)}
+.webdev-card h3{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
+.webdev-card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.55}
+.webdev-band{margin-top:28px;display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:center;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--azure-dark) 100%);color:#fff;border-radius:16px;padding:36px 40px;box-shadow:var(--depth-16)}
+.webdev-band h3{margin:0 0 10px;font-size:1.45rem;color:#fff}
+.webdev-band p{margin:0 0 18px;color:rgba(255,255,255,.82);line-height:1.6}
+.webdev-steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.webdev-steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px 6px 6px;font-size:.88rem;display:inline-flex;align-items:center;gap:8px}
+.webdev-steps b{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:.78rem}
+.webdev-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.webdev-list li{display:flex;gap:10px;align-items:flex-start;color:rgba(255,255,255,.92);line-height:1.45}
+.webdev-ck{flex:0 0 24px;height:24px;border-radius:50%;background:#2fb344;color:#fff;display:grid;place-items:center;margin-top:1px}
+@media (max-width:1000px){.webdev-grid{grid-template-columns:repeat(2,1fr)}.webdev-band{grid-template-columns:1fr;padding:28px 24px}}
+@media (max-width:560px){.webdev-grid{grid-template-columns:1fr}.webdev{padding:64px 0}}
