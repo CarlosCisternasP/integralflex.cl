@@ -1810,3 +1810,38 @@ main > section:nth-of-type(even):not(.hero):not(.phero):not(.cta) {
 @media (max-width: 640px) { .lf-list { grid-template-columns: 1fr; padding: 22px; } .lf-left { padding: 24px 22px; } .lf-feature h3 { font-size: 1.35rem; } }
 .card-manual { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: .82rem; font-weight: 600; color: var(--azure-pressed); text-decoration: none; }
 .card-manual:hover { text-decoration: underline; }
+
+/* ===== Esfera del logo en el hero ===== */
+.hero-sphere{position:absolute;top:28px;right:clamp(16px,4vw,72px);width:clamp(120px,10.5vw,200px);z-index:1;pointer-events:none;filter:drop-shadow(0 18px 40px rgba(0,120,212,.45)) drop-shadow(0 0 22px rgba(80,230,120,.18));animation:sphereFloat 7s ease-in-out infinite}
+.hero-sphere img{display:block;width:100%;height:auto}
+@keyframes sphereFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.hero-sphere{animation:none}}
+@media (max-width:1100px){.hero-sphere{width:110px;top:16px;opacity:.85}}
+@media (max-width:720px){.hero-sphere{display:none}}
+
+/* ===== Footer corporativo ===== */
+.site-footer{background:linear-gradient(180deg,#0b1f3a 0%,#08172c 100%);border-top:0;color:#c7d6ea}
+.site-footer .footer-layout{grid-template-columns:1.6fr repeat(3,1fr) .9fr;gap:32px;padding:56px 0 36px}
+.footer-mark{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff;font-size:1.25rem;letter-spacing:.2px}
+.footer-mark img{width:44px;height:auto;display:block}
+.footer-mark strong{font-weight:700}
+.site-footer .footer-brand p{color:#a9bcd6;max-width:380px;font-size:.9rem;line-height:1.65;margin:0 0 18px}
+.footer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.site-footer a.footer-btn{display:inline-flex;align-items:center;margin:0;padding:9px 14px;border-radius:8px;background:#0078d4;color:#fff;font-weight:600;font-size:.85rem;text-decoration:none}
+.site-footer a.footer-btn:hover{background:#106ebe;color:#fff;text-decoration:none}
+.site-footer a.footer-btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.28)}
+.site-footer a.footer-btn-ghost:hover{background:rgba(255,255,255,.08)}
+.site-footer a.footer-mail{display:inline-block;color:#8ad1ff;margin:0;font-size:.9rem}
+.site-footer h4{color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 14px}
+.site-footer .footer-col a{color:#c7d6ea;margin:0 0 9px;font-size:.88rem;line-height:1.35}
+.site-footer .footer-col a:hover{color:#fff;text-decoration:underline}
+.foot-free{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(255,200,61,.18);color:#ffd36b;font-size:.68rem;font-weight:700;vertical-align:1px}
+.site-footer .footer-bottom{border-top:1px solid rgba(255,255,255,.12);color:#8fa6c4;align-items:center;padding:18px 0 28px}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px}
+.footer-badges span{padding:4px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:.76rem;color:#c7d6ea}
+.site-footer .footer-back{color:#8ad1ff}
+@media (max-width:1100px){.site-footer .footer-layout{grid-template-columns:repeat(3,1fr)}.site-footer .footer-brand{grid-column:1/-1}}
+@media (max-width:720px){.site-footer .footer-layout{grid-template-columns:1fr 1fr;gap:24px}.site-footer .footer-brand{grid-column:1/-1}}
+/* espacio para los botones flotantes (Veneti IA y WhatsApp) */
+.site-footer .footer-bottom{padding-bottom:96px}
+.site-footer .footer-bottom .footer-back{margin-right:auto}
