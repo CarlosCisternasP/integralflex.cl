@@ -1845,3 +1845,30 @@ main > section:nth-of-type(even):not(.hero):not(.phero):not(.cta) {
 /* espacio para los botones flotantes (Veneti IA y WhatsApp) */
 .site-footer .footer-bottom{padding-bottom:96px}
 .site-footer .footer-bottom .footer-back{margin-right:auto}
+
+/* ===== Galería por etapas (flujo de arriba hacia abajo) ===== */
+.flow-stage{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line,#e1dfdd)}
+.flow-stage:first-of-type{border-top:0}
+.stage-head{display:flex;gap:14px;align-items:flex-start;position:sticky;top:90px;align-self:start}
+.stage-num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0078d4;color:#fff;font-weight:700;font-size:1.05rem;box-shadow:0 4px 12px rgba(0,120,212,.3)}
+.stage-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#0078d4;margin-bottom:2px}
+.stage-head h3{margin:0 0 6px;font-size:1.12rem}
+.stage-head p{margin:0;color:var(--muted,#605e5c);font-size:.92rem;line-height:1.55}
+.stage-shots{display:grid;gap:16px;align-items:start}
+.stage-shots.cols-1{grid-template-columns:1fr}
+.stage-shots.cols-2{grid-template-columns:repeat(2,1fr)}
+.stage-shots.cols-3{grid-template-columns:repeat(3,1fr)}
+.stage-shots .shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#f3f2f1}
+.addon-section{background:linear-gradient(180deg,#f3f7fc,#eef4fb);border-top:1px solid #dbe7f5}
+.addon-intro{max-width:860px;margin:0 auto 22px;text-align:center;color:var(--text-2,#323130);line-height:1.65}
+.addon-grid{margin-bottom:26px}
+.addon-shots{margin-top:6px}
+.chip-addon{background:#eff6fc;border-color:#c7e0f4;color:#005a9e}
+@media (max-width:980px){.flow-stage{grid-template-columns:1fr;gap:14px}.stage-head{position:static}.stage-shots.cols-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.stage-shots.cols-2,.stage-shots.cols-3{grid-template-columns:1fr}}
+/* miniaturas uniformes en la galería por etapas */
+.stage-shots .shot a{display:block;aspect-ratio:16/10;background:#f3f2f1;overflow:hidden}
+.stage-shots .shot img{width:100%;height:100%;object-fit:contain;object-position:center top}
+.stage-shots.cols-4{grid-template-columns:repeat(4,1fr)}
+.stage-shots.single{max-width:66%}
+@media (max-width:980px){.stage-shots.cols-4{grid-template-columns:repeat(2,1fr)}.stage-shots.single{max-width:none}}
