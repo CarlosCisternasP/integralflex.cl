@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller Lumbre · Arquitectura y diseño interior | Diseño de ejemplo IntegralFlex</title>
+<meta name="description" content="Diseño web de ejemplo para el rubro arquitectura, creado por IntegralFlex Suites. Marca ficticia.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#efebe4;--fg:#23211e;--pri:#23211e;--acc:#a07c4f;--card:#e6e0d6;--mut:#76706a;--line:#d7cfc2;--radius:2px;--fh:'Cormorant Garamond';--fb:'Manrope';--on-pri:#ffffff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb),system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.demo-bar{background:#0b1f3a;color:#dfe9f7;font:500 13px/1.4 'Inter',system-ui,sans-serif;text-align:center;padding:8px 12px}.demo-bar a{color:#7cc4ff;font-weight:600;margin-left:6px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:700;font-size:1.35rem;letter-spacing:.01em}
+.logo-mark{width:36px;height:36px;border-radius:var(--radius);background:var(--pri);color:var(--bg);display:grid;place-items:center}
+.menu{display:flex;gap:28px;font-weight:500;font-size:.95rem}.menu a{opacity:.85}.menu a:hover{opacity:1;color:var(--pri)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--radius);font-weight:600;font-family:var(--fb);border:2px solid var(--pri);background:var(--pri);color:var(--on-pri,#fff);cursor:pointer;font-size:.95rem;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.burger{display:none;background:none;border:0;color:var(--fg);font-size:26px}
+.hero{padding:72px 0 64px}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin-bottom:14px}
+h1,h2,h3{font-family:var(--fh);line-height:1.12;margin:0 0 14px}h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.lead{font-size:1.12rem;color:var(--mut);max-width:560px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+.art{width:100%;height:auto;display:block;border-radius:calc(var(--radius) * 1.5)}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}.stat b{display:block;font-family:var(--fh);font-size:1.7rem;color:var(--pri)}.stat span{color:var(--mut);font-size:.92rem}
+section.block{padding:80px 0}.head{max-width:720px;margin-bottom:36px}.head p{color:var(--mut);margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.svc .i{width:46px;height:46px;border-radius:var(--radius);display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri);margin-bottom:16px}
+.svc h3{font-size:1.15rem;margin-bottom:8px}.svc p{margin:0;color:var(--mut);font-size:.95rem}
+.alt{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px 22px 24px;border-top:3px solid var(--pri);background:var(--bg);border-radius:0 0 var(--radius) var(--radius)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--fh);font-size:2.2rem;font-weight:700;color:var(--acc);display:block;margin-bottom:6px}
+.step h3{font-size:1.15rem;margin-bottom:6px}.step p{margin:0;color:var(--mut)}
+.prod{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;display:grid;place-items:center;color:var(--pri)}
+.prod .pb{padding:16px 18px 20px}.prod h3{font-size:1.02rem;margin-bottom:4px}.price{font-weight:700;font-size:1.2rem;color:var(--pri)}.old{color:var(--mut);text-decoration:line-through;margin-left:8px;font-size:.9rem}
+.prod .sub{color:var(--mut);font-size:.9rem}
+.proj{position:relative;border-radius:var(--radius);overflow:hidden;min-height:240px;display:flex;align-items:flex-end;padding:22px;color:#fff}
+.proj h3{font-size:1.25rem;margin:0 0 4px}.proj span{opacity:.85;font-size:.9rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.plan{border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:var(--bg)}
+.plan.hot{border:2px solid var(--pri);transform:translateY(-8px)}.plan small{color:var(--pri);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.plan ul{padding-left:18px;color:var(--mut)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px}.dish{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}.dish h3{font-size:1.2rem;margin:0}.dish p{margin:2px 0 0;color:var(--mut)}.dish b{color:var(--acc);font-family:var(--fh);font-size:1.15rem;white-space:nowrap}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.perk{display:flex;gap:12px;align-items:flex-start;margin:14px 0;color:var(--mut)}.perk i{color:var(--pri);flex:0 0 auto;font-style:normal}
+form.f{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) * 1.4);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600}.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.f .chk{flex-direction:row;align-items:center;font-weight:500}.f .chk input{width:18px;height:18px}
+.f .note{grid-column:1/-1;font-size:.8rem;color:var(--mut);margin:0}
+.f .ok{grid-column:1/-1;display:none;padding:14px 16px;border-radius:var(--radius);background:color-mix(in srgb,var(--pri) 12%,transparent);border:1px solid var(--pri);font-size:.92rem}
+.f.sent .ok{display:block}
+footer.bot{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:.9rem}footer.bot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.made{display:inline-flex;align-items:center;gap:6px}.made a{color:var(--pri);font-weight:600}
+@media(max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.plans,.menu-list{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.plan.hot{transform:none}}
+@media(max-width:720px){.menu{display:none}.burger{display:block}.top .btn{display:none}.menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:20px 4vw;border-bottom:1px solid var(--line)}
+.grid4,.steps{grid-template-columns:1fr}form.f{grid-template-columns:1fr;padding:22px}section.block{padding:56px 0}.hero{padding:44px 0}}
+.hero .wrap{grid-template-columns:.9fr 1.1fr}.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:500}.btn{background:transparent;color:var(--fg);border:1px solid var(--fg)}.btn:hover{background:var(--fg);color:var(--bg)}.eyebrow{color:var(--acc)}.svc{background:transparent;border-width:1px 0 0;border-radius:0;padding-left:0}.svc .i{background:transparent;padding:0;width:auto;justify-content:start}@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}</style></head>
+<body>
+<div class="demo-bar">Diseño de ejemplo para arquitectura · marca y datos ficticios · <a href="../productos/disenos-web.html">← Volver a los diseños de IntegralFlex</a></div>
+<header class="top"><div class="wrap"><a class="logo" href="#"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>Taller Lumbre</a>
+<nav class="menu" id="menu"><a href="#servicios">Obras</a><a href="#destacado">Estudio</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav><a class="btn" href="#contacto">Ver obras</a><button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><span class="eyebrow">Arquitectura y diseño interior</span><h1>Espacios que se habitan con calma</h1><p class="lead">Diseñamos viviendas, oficinas y espacios comerciales desde la luz, la materialidad y el paisaje.</p>
+<div class="actions"><a class="btn" href="#contacto">Ver obras</a><a class="btn ghost" href="#servicios">Conocer más</a></div></div>
+<div><svg viewBox="0 0 600 420" class="art" aria-hidden="true"><rect width="600" height="420" fill="#e6e0d6"/>
+<path d="M0 330 600 300V420H0z" fill="#a07c4f" opacity=".5"/>
+<g><path d="M120 330V150l180-40v220z" fill="#23211e"/><path d="M300 110l180 30v170l-180 20z" fill="#23211e" opacity=".78"/>
+<g fill="#e6e0d6" opacity=".85"><rect x="150" y="180" width="110" height="10"/><rect x="150" y="215" width="110" height="10"/><rect x="150" y="250" width="110" height="10"/><rect x="150" y="285" width="110" height="10"/></g>
+<rect x="330" y="170" width="120" height="120" fill="#a07c4f" opacity=".9"/></g>
+<circle cx="500" cy="80" r="34" fill="#a07c4f"/></svg></div></div></section>
+<section class="stats"><div class="wrap"><div class="stat"><b>90</b><span>obras construidas</span></div><div class="stat"><b>15</b><span>años de taller</span></div><div class="stat"><b>6</b><span>premios de arquitectura</span></div><div class="stat"><b>3</b><span>países</span></div></div></section>
+<section class="block" id="servicios"><div class="wrap"><div class="head"><span class="eyebrow">Obras</span><h2>Qué hacemos</h2></div>
+<div class="grid4"><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Arquitectura residencial</h3><p>Casas y viviendas a medida, del anteproyecto a la obra.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><h3>Interiorismo</h3><p>Mobiliario, iluminación y materialidad para cada espacio.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><h3>Oficinas y comercio</h3><p>Espacios de trabajo y locales que reflejan tu marca.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3>Permisos y regularizaciones</h3><p>Gestión municipal y recepción final.</p></div></div></div></section>
+<section class="block alt" id="destacado"><div class="wrap"><div class="head"><span class="eyebrow">Estudio</span><h2>Obras seleccionadas</h2></div><div class="grid4"><div class="proj" style="background:linear-gradient(160deg,#23211e,#23211e)"><div style="position:absolute;top:18px;right:18px;opacity:.5"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><h3>Casa Mirador</h3><span>Vivienda · Zapallar · 2025</span></div></div><div class="proj" style="background:linear-gradient(160deg,#a07c4f,#23211e)"><div style="position:absolute;top:18px;right:18px;opacity:.5"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><div><h3>Oficinas Andén</h3><span>Corporativo · Santiago · 2024</span></div></div><div class="proj" style="background:linear-gradient(160deg,#23211e,#23211e)"><div style="position:absolute;top:18px;right:18px;opacity:.5"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><div><h3>Refugio Lago Verde</h3><span>Vivienda · Aysén · 2024</span></div></div><div class="proj" style="background:linear-gradient(160deg,#76706a,#23211e)"><div style="position:absolute;top:18px;right:18px;opacity:.5"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><h3>Café Patio</h3><span>Comercial · Valparaíso · 2023</span></div></div></div></div></section>
+<section class="block contact" id="contacto"><div class="wrap"><div><span class="eyebrow">Contacto</span><h2>Conversemos tu proyecto</h2>
+<p class="lead" style="font-size:1rem">Completa el formulario y te contactaremos. Al enviarlo, el equipo recibe tu mensaje por correo y tú recibes una confirmación automática.</p>
+<div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Te respondemos a la brevedad</span></div><div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Recibes una confirmación automática en tu correo</span></div><div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Tus datos se usan solo para atender tu solicitud</span></div></div>
+<form class="f" onsubmit="event.preventDefault();this.classList.add('sent');this.querySelector('.ok').scrollIntoView({block:'nearest'})">
+<label>Nombre *<input type="text" name="Nombre" required></label><label>Email *<input type="email" name="Email" required></label><label>Teléfono<input type="tel" name="Teléfono"></label><label>Tipo de proyecto<select name="Tipo de proyecto"><option value="">Selecciona…</option><option>Vivienda</option><option>Interiorismo</option><option>Oficina / comercio</option><option>Regularización</option></select></label><label>Comuna del terreno<input type="text" name="Comuna del terreno"></label><label>Superficie aproximada (m²)<input type="text" name="Superficie aproximada (m²)"></label><label class="full">Cuéntanos tu idea<textarea rows="4" name="Cuéntanos tu idea"></textarea></label>
+<button class="btn full" type="submit" style="justify-content:center">Enviar</button>
+<p class="note">Formulario de demostración: no se envían datos.</p>
+<div class="ok">✓ <b>¡Listo!</b> En tu sitio real, este mensaje llegaría al correo de tu equipo y el cliente recibiría una confirmación automática con el detalle de su solicitud.</div>
+</form></div></section>
+</main>
+<footer class="bot"><div class="wrap"><span>© 2026 Taller Lumbre · Marca ficticia de demostración</span><span class="made">Diseño y desarrollo: <a href="../index.html#desarrollo-web">IntegralFlex Suites</a></span></div></footer>
+</body></html>

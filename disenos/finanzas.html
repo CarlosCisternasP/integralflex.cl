@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Austral Capital · Asesoría financiera e inversiones | Diseño de ejemplo IntegralFlex</title>
+<meta name="description" content="Diseño web de ejemplo para el rubro finanzas e inversiones, creado por IntegralFlex Suites. Marca ficticia.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0b1f3a;--fg:#f3f1ea;--pri:#c9a85a;--acc:#5aa0e6;--card:#112a4d;--mut:#a9b6c9;--line:#1d3a63;--radius:10px;--fh:'Playfair Display';--fb:'Inter';--on-pri:#0b1f3a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb),system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.demo-bar{background:#0b1f3a;color:#dfe9f7;font:500 13px/1.4 'Inter',system-ui,sans-serif;text-align:center;padding:8px 12px}.demo-bar a{color:#7cc4ff;font-weight:600;margin-left:6px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:700;font-size:1.35rem;letter-spacing:.01em}
+.logo-mark{width:36px;height:36px;border-radius:var(--radius);background:var(--pri);color:var(--bg);display:grid;place-items:center}
+.menu{display:flex;gap:28px;font-weight:500;font-size:.95rem}.menu a{opacity:.85}.menu a:hover{opacity:1;color:var(--pri)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--radius);font-weight:600;font-family:var(--fb);border:2px solid var(--pri);background:var(--pri);color:var(--on-pri,#fff);cursor:pointer;font-size:.95rem;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.burger{display:none;background:none;border:0;color:var(--fg);font-size:26px}
+.hero{padding:72px 0 64px}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin-bottom:14px}
+h1,h2,h3{font-family:var(--fh);line-height:1.12;margin:0 0 14px}h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.lead{font-size:1.12rem;color:var(--mut);max-width:560px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+.art{width:100%;height:auto;display:block;border-radius:calc(var(--radius) * 1.5)}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}.stat b{display:block;font-family:var(--fh);font-size:1.7rem;color:var(--pri)}.stat span{color:var(--mut);font-size:.92rem}
+section.block{padding:80px 0}.head{max-width:720px;margin-bottom:36px}.head p{color:var(--mut);margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.svc .i{width:46px;height:46px;border-radius:var(--radius);display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri);margin-bottom:16px}
+.svc h3{font-size:1.15rem;margin-bottom:8px}.svc p{margin:0;color:var(--mut);font-size:.95rem}
+.alt{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px 22px 24px;border-top:3px solid var(--pri);background:var(--bg);border-radius:0 0 var(--radius) var(--radius)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--fh);font-size:2.2rem;font-weight:700;color:var(--acc);display:block;margin-bottom:6px}
+.step h3{font-size:1.15rem;margin-bottom:6px}.step p{margin:0;color:var(--mut)}
+.prod{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;display:grid;place-items:center;color:var(--pri)}
+.prod .pb{padding:16px 18px 20px}.prod h3{font-size:1.02rem;margin-bottom:4px}.price{font-weight:700;font-size:1.2rem;color:var(--pri)}.old{color:var(--mut);text-decoration:line-through;margin-left:8px;font-size:.9rem}
+.prod .sub{color:var(--mut);font-size:.9rem}
+.proj{position:relative;border-radius:var(--radius);overflow:hidden;min-height:240px;display:flex;align-items:flex-end;padding:22px;color:#fff}
+.proj h3{font-size:1.25rem;margin:0 0 4px}.proj span{opacity:.85;font-size:.9rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.plan{border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:var(--bg)}
+.plan.hot{border:2px solid var(--pri);transform:translateY(-8px)}.plan small{color:var(--pri);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.plan ul{padding-left:18px;color:var(--mut)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px}.dish{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}.dish h3{font-size:1.2rem;margin:0}.dish p{margin:2px 0 0;color:var(--mut)}.dish b{color:var(--acc);font-family:var(--fh);font-size:1.15rem;white-space:nowrap}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.perk{display:flex;gap:12px;align-items:flex-start;margin:14px 0;color:var(--mut)}.perk i{color:var(--pri);flex:0 0 auto;font-style:normal}
+form.f{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) * 1.4);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600}.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.f .chk{flex-direction:row;align-items:center;font-weight:500}.f .chk input{width:18px;height:18px}
+.f .note{grid-column:1/-1;font-size:.8rem;color:var(--mut);margin:0}
+.f .ok{grid-column:1/-1;display:none;padding:14px 16px;border-radius:var(--radius);background:color-mix(in srgb,var(--pri) 12%,transparent);border:1px solid var(--pri);font-size:.92rem}
+.f.sent .ok{display:block}
+footer.bot{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:.9rem}footer.bot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.made{display:inline-flex;align-items:center;gap:6px}.made a{color:var(--pri);font-weight:600}
+@media(max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.plans,.menu-list{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.plan.hot{transform:none}}
+@media(max-width:720px){.menu{display:none}.burger{display:block}.top .btn{display:none}.menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:20px 4vw;border-bottom:1px solid var(--line)}
+.grid4,.steps{grid-template-columns:1fr}form.f{grid-template-columns:1fr;padding:22px}section.block{padding:56px 0}.hero{padding:44px 0}}
+.hero{background:radial-gradient(1200px 500px at 80% 0%,color-mix(in srgb,var(--pri) 22%,transparent),transparent)}@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}</style></head>
+<body>
+<div class="demo-bar">Diseño de ejemplo para finanzas e inversiones · marca y datos ficticios · <a href="../productos/disenos-web.html">← Volver a los diseños de IntegralFlex</a></div>
+<header class="top"><div class="wrap"><a class="logo" href="#"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>Austral Capital</a>
+<nav class="menu" id="menu"><a href="#servicios">Servicios</a><a href="#destacado">Planes</a><a href="#servicios">Equipo</a><a href="#contacto">Contacto</a></nav><a class="btn" href="#contacto">Agendar reunión</a><button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><span class="eyebrow">Asesoría financiera e inversiones</span><h1>Tu patrimonio, con una estrategia clara y personal</h1><p class="lead">Asesoría independiente en inversiones, planificación patrimonial y financiamiento para personas y empresas, con informes transparentes cada mes.</p>
+<div class="actions"><a class="btn" href="#contacto">Agendar reunión</a><a class="btn ghost" href="#servicios">Conocer más</a></div></div>
+<div><svg viewBox="0 0 600 420" class="art" aria-hidden="true"><g stroke="#f3f1ea" stroke-opacity=".18"><line x1="30" x2="580" y1="80" y2="80"/><line x1="30" x2="580" y1="136" y2="136"/><line x1="30" x2="580" y1="192" y2="192"/><line x1="30" x2="580" y1="248" y2="248"/><line x1="30" x2="580" y1="304" y2="304"/><line x1="30" x2="580" y1="360" y2="360"/></g>
+<polygon points="40,320 110,290 170,300 240,230 300,250 360,180 430,190 500,110 560,90 560,360 40,360" fill="#c9a85a" opacity=".18"/><polyline points="40,320 110,290 170,300 240,230 300,250 360,180 430,190 500,110 560,90" fill="none" stroke="#c9a85a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="240" cy="230" r="6" fill="#112a4d" stroke="#c9a85a" stroke-width="3"/><circle cx="360" cy="180" r="6" fill="#112a4d" stroke="#c9a85a" stroke-width="3"/><circle cx="500" cy="110" r="6" fill="#112a4d" stroke="#c9a85a" stroke-width="3"/>
+<g transform="translate(70 70)"><rect width="190" height="96" rx="14" fill="#112a4d" opacity=".95"/><text x="18" y="36" font-size="14" fill="#f3f1ea" font-family="sans-serif" opacity=".7">Rentabilidad anual</text><text x="18" y="74" font-size="34" font-weight="700" fill="#f3f1ea" font-family="sans-serif">+8,4%</text></g></svg></div></div></section>
+<section class="stats"><div class="wrap"><div class="stat"><b>UF 4,2 MM</b><span>bajo asesoría</span></div><div class="stat"><b>18 años</b><span>en el mercado</span></div><div class="stat"><b>1.300</b><span>clientes</span></div><div class="stat"><b>100%</b><span>informes trimestrales</span></div></div></section>
+<section class="block" id="servicios"><div class="wrap"><div class="head"><span class="eyebrow">Servicios</span><h2>Servicios</h2></div>
+<div class="grid4"><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><h3>Gestión de inversiones</h3><p>Carteras diversificadas según tu perfil de riesgo y objetivos.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><h3>Planificación patrimonial</h3><p>Ordenamos tu patrimonio, sucesión y protección familiar.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div><h3>Financiamiento empresas</h3><p>Créditos, factoring y estructuración de deuda para tu negocio.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Portal de clientes</h3><p>Revisa tu cartera, documentos y movimientos en línea, con acceso seguro.</p></div></div></div></section>
+<section class="block alt" id="destacado"><div class="wrap"><div class="head"><span class="eyebrow">Planes</span><h2>Elige tu plan de asesoría</h2></div><div class="plans"><div class="plan"><small>Para comenzar a invertir</small><h3 style="font-size:1.6rem;margin-top:8px">Esencial</h3><ul><li>Cartera modelo</li><li>Informe trimestral</li><li>Asesor por chat</li></ul><a class="btn ghost" href="#contacto">Quiero este plan</a></div><div class="plan hot"><small>El más elegido</small><h3 style="font-size:1.6rem;margin-top:8px">Patrimonial</h3><ul><li>Cartera personalizada</li><li>Reunión mensual</li><li>Planificación tributaria</li></ul><a class="btn" href="#contacto">Quiero este plan</a></div><div class="plan"><small>Para pymes y family offices</small><h3 style="font-size:1.6rem;margin-top:8px">Empresa</h3><ul><li>Tesorería y financiamiento</li><li>Comité de inversiones</li><li>Reportes a medida</li></ul><a class="btn ghost" href="#contacto">Quiero este plan</a></div></div></div></section>
+<section class="block contact" id="contacto"><div class="wrap"><div><span class="eyebrow">Contacto</span><h2>Agenda una reunión</h2>
+<p class="lead" style="font-size:1rem">Completa el formulario y te contactaremos. Al enviarlo, el equipo recibe tu mensaje por correo y tú recibes una confirmación automática.</p>
+<div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Te respondemos a la brevedad</span></div><div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Recibes una confirmación automática en tu correo</span></div><div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Tus datos se usan solo para atender tu solicitud</span></div></div>
+<form class="f" onsubmit="event.preventDefault();this.classList.add('sent');this.querySelector('.ok').scrollIntoView({block:'nearest'})">
+<label>Nombre *<input type="text" name="Nombre" required></label><label>Email *<input type="email" name="Email" required></label><label>Teléfono<input type="tel" name="Teléfono"></label><label>Me interesa<select name="Me interesa"><option value="">Selecciona…</option><option>Invertir</option><option>Planificación patrimonial</option><option>Financiamiento para mi empresa</option></select></label><label>Horario preferido<select name="Horario preferido"><option value="">Selecciona…</option><option>Mañana</option><option>Tarde</option></select></label><label class="full">Comentarios<textarea rows="4" name="Comentarios"></textarea></label>
+<button class="btn full" type="submit" style="justify-content:center">Agenda una reunión</button>
+<p class="note">Formulario de demostración: no se envían datos.</p>
+<div class="ok">✓ <b>¡Listo!</b> En tu sitio real, este mensaje llegaría al correo de tu equipo y el cliente recibiría una confirmación automática con el detalle de su solicitud.</div>
+</form></div></section>
+</main>
+<footer class="bot"><div class="wrap"><span>© 2026 Austral Capital · Marca ficticia de demostración</span><span class="made">Diseño y desarrollo: <a href="../index.html#desarrollo-web">IntegralFlex Suites</a></span></div></footer>
+</body></html>

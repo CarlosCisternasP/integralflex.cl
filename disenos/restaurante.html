@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa &amp; Mar · Cocina de fuego y mariscos | Diseño de ejemplo IntegralFlex</title>
+<meta name="description" content="Diseño web de ejemplo para el rubro restaurantes, creado por IntegralFlex Suites. Marca ficticia.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Outfit:wght@300;400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#1a1210;--fg:#f7ede3;--pri:#e2502c;--acc:#f2b24c;--card:#251a17;--mut:#bfa99a;--line:#3a2a25;--radius:12px;--fh:'Fraunces';--fb:'Outfit';--on-pri:#1a1210}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb),system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.demo-bar{background:#0b1f3a;color:#dfe9f7;font:500 13px/1.4 'Inter',system-ui,sans-serif;text-align:center;padding:8px 12px}.demo-bar a{color:#7cc4ff;font-weight:600;margin-left:6px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:700;font-size:1.35rem;letter-spacing:.01em}
+.logo-mark{width:36px;height:36px;border-radius:var(--radius);background:var(--pri);color:var(--bg);display:grid;place-items:center}
+.menu{display:flex;gap:28px;font-weight:500;font-size:.95rem}.menu a{opacity:.85}.menu a:hover{opacity:1;color:var(--pri)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--radius);font-weight:600;font-family:var(--fb);border:2px solid var(--pri);background:var(--pri);color:var(--on-pri,#fff);cursor:pointer;font-size:.95rem;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.burger{display:none;background:none;border:0;color:var(--fg);font-size:26px}
+.hero{padding:72px 0 64px}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin-bottom:14px}
+h1,h2,h3{font-family:var(--fh);line-height:1.12;margin:0 0 14px}h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.lead{font-size:1.12rem;color:var(--mut);max-width:560px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+.art{width:100%;height:auto;display:block;border-radius:calc(var(--radius) * 1.5)}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}.stat b{display:block;font-family:var(--fh);font-size:1.7rem;color:var(--pri)}.stat span{color:var(--mut);font-size:.92rem}
+section.block{padding:80px 0}.head{max-width:720px;margin-bottom:36px}.head p{color:var(--mut);margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.svc .i{width:46px;height:46px;border-radius:var(--radius);display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri);margin-bottom:16px}
+.svc h3{font-size:1.15rem;margin-bottom:8px}.svc p{margin:0;color:var(--mut);font-size:.95rem}
+.alt{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px 22px 24px;border-top:3px solid var(--pri);background:var(--bg);border-radius:0 0 var(--radius) var(--radius)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--fh);font-size:2.2rem;font-weight:700;color:var(--acc);display:block;margin-bottom:6px}
+.step h3{font-size:1.15rem;margin-bottom:6px}.step p{margin:0;color:var(--mut)}
+.prod{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;display:grid;place-items:center;color:var(--pri)}
+.prod .pb{padding:16px 18px 20px}.prod h3{font-size:1.02rem;margin-bottom:4px}.price{font-weight:700;font-size:1.2rem;color:var(--pri)}.old{color:var(--mut);text-decoration:line-through;margin-left:8px;font-size:.9rem}
+.prod .sub{color:var(--mut);font-size:.9rem}
+.proj{position:relative;border-radius:var(--radius);overflow:hidden;min-height:240px;display:flex;align-items:flex-end;padding:22px;color:#fff}
+.proj h3{font-size:1.25rem;margin:0 0 4px}.proj span{opacity:.85;font-size:.9rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.plan{border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:var(--bg)}
+.plan.hot{border:2px solid var(--pri);transform:translateY(-8px)}.plan small{color:var(--pri);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.plan ul{padding-left:18px;color:var(--mut)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px}.dish{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}.dish h3{font-size:1.2rem;margin:0}.dish p{margin:2px 0 0;color:var(--mut)}.dish b{color:var(--acc);font-family:var(--fh);font-size:1.15rem;white-space:nowrap}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.perk{display:flex;gap:12px;align-items:flex-start;margin:14px 0;color:var(--mut)}.perk i{color:var(--pri);flex:0 0 auto;font-style:normal}
+form.f{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) * 1.4);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600}.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.f .chk{flex-direction:row;align-items:center;font-weight:500}.f .chk input{width:18px;height:18px}
+.f .note{grid-column:1/-1;font-size:.8rem;color:var(--mut);margin:0}
+.f .ok{grid-column:1/-1;display:none;padding:14px 16px;border-radius:var(--radius);background:color-mix(in srgb,var(--pri) 12%,transparent);border:1px solid var(--pri);font-size:.92rem}
+.f.sent .ok{display:block}
+footer.bot{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:.9rem}footer.bot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.made{display:inline-flex;align-items:center;gap:6px}.made a{color:var(--pri);font-weight:600}
+@media(max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.plans,.menu-list{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.plan.hot{transform:none}}
+@media(max-width:720px){.menu{display:none}.burger{display:block}.top .btn{display:none}.menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:20px 4vw;border-bottom:1px solid var(--line)}
+.grid4,.steps{grid-template-columns:1fr}form.f{grid-template-columns:1fr;padding:22px}section.block{padding:56px 0}.hero{padding:44px 0}}
+.hero{background:radial-gradient(1200px 500px at 80% 0%,color-mix(in srgb,var(--pri) 22%,transparent),transparent)}@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}</style></head>
+<body>
+<div class="demo-bar">Diseño de ejemplo para restaurantes · marca y datos ficticios · <a href="../productos/disenos-web.html">← Volver a los diseños de IntegralFlex</a></div>
+<header class="top"><div class="wrap"><a class="logo" href="#"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>Brasa &amp; Mar</a>
+<nav class="menu" id="menu"><a href="#servicios">Experiencia</a><a href="#destacado">Carta</a><a href="#servicios">Eventos</a><a href="#contacto">Reservas</a></nav><a class="btn" href="#contacto">Reservar mesa</a><button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><span class="eyebrow">Cocina de fuego y mariscos</span><h1>Fuego, mar y sobremesa</h1><p class="lead">Pescados del día y carnes a la parrilla de leña, con vinos de valles costeros. Reserva tu mesa o pide para llevar.</p>
+<div class="actions"><a class="btn" href="#contacto">Reservar mesa</a><a class="btn ghost" href="#servicios">Conocer más</a></div></div>
+<div><svg viewBox="0 0 600 420" class="art" aria-hidden="true"><circle cx="300" cy="220" r="160" fill="#2d201c"/><circle cx="300" cy="220" r="120" fill="#fff" opacity=".95"/>
+<ellipse cx="300" cy="225" rx="85" ry="50" fill="#e2502c"/><ellipse cx="275" cy="210" rx="30" ry="14" fill="#f7ede3" opacity=".5"/>
+<g fill="#4b9b4b"><circle cx="355" cy="200" r="10"/><circle cx="370" cy="214" r="8"/><circle cx="240" cy="245" r="9"/></g>
+<rect x="88" y="90" width="12" height="260" rx="6" fill="#f7ede3"/><path d="M80 90v60M94 90v60M108 90v60" stroke="#f7ede3" stroke-width="6" stroke-linecap="round"/>
+<rect x="500" y="90" width="14" height="260" rx="7" fill="#f7ede3"/><path d="M500 100c30 10 30 90 0 100" fill="#f7ede3"/></svg></div></div></section>
+<section class="stats"><div class="wrap"><div class="stat"><b>Leña</b><span>de espino</span></div><div class="stat"><b>Pesca</b><span>del día</span></div><div class="stat"><b>120</b><span>etiquetas de vino</span></div><div class="stat"><b>Terraza</b><span>con vista</span></div></div></section>
+<section class="block" id="servicios"><div class="wrap"><div class="head"><span class="eyebrow">Experiencia</span><h2>La experiencia</h2></div>
+<div class="grid4"><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div><h3>Parrilla de leña</h3><p>Cortes madurados y pescados a las brasas.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h3>Menú degustación</h3><p>7 tiempos con maridaje opcional.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Eventos privados</h3><p>Salón para 40 personas.</p></div><div class="svc"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Para llevar</h3><p>Pide en línea y retira en 30 minutos.</p></div></div></div></section>
+<section class="block alt" id="destacado"><div class="wrap"><div class="head"><span class="eyebrow">Carta</span><h2>Desde nuestra carta</h2></div><div class="menu-list"><div class="dish"><div><h3>Pulpo a la brasa</h3><p>papas nativas y ají amarillo</p></div><b>$14.900</b></div><div class="dish"><div><h3>Reineta del día</h3><p>mantequilla de algas y limón</p></div><b>$13.500</b></div><div class="dish"><div><h3>Asado de tira 12 h</h3><p>puré rústico y chimichurri</p></div><b>$16.900</b></div><div class="dish"><div><h3>Leche asada</h3><p>caramelo de chañar</p></div><b>$5.900</b></div></div></div></section>
+<section class="block contact" id="contacto"><div class="wrap"><div><span class="eyebrow">Contacto</span><h2>Reserva tu mesa</h2>
+<p class="lead" style="font-size:1rem">Completa el formulario y te contactaremos. Al enviarlo, el equipo recibe tu mensaje por correo y tú recibes una confirmación automática.</p>
+<div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Te respondemos a la brevedad</span></div><div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Recibes una confirmación automática en tu correo</span></div><div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></i><span>Tus datos se usan solo para atender tu solicitud</span></div></div>
+<form class="f" onsubmit="event.preventDefault();this.classList.add('sent');this.querySelector('.ok').scrollIntoView({block:'nearest'})">
+<label>Nombre *<input type="text" name="Nombre" required></label><label>Email *<input type="email" name="Email" required></label><label>Teléfono<input type="tel" name="Teléfono"></label><label>Fecha<input type="date" name="Fecha"></label><label>Hora<select name="Hora"><option value="">Selecciona…</option><option>13:00</option><option>14:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select></label><label>Personas<select name="Personas"><option value="">Selecciona…</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label><label class="full">Ocasión especial o alergias<textarea rows="4" name="Ocasión especial o alergias"></textarea></label>
+<button class="btn full" type="submit" style="justify-content:center">Reserva tu mesa</button>
+<p class="note">Formulario de demostración: no se envían datos.</p>
+<div class="ok">✓ <b>¡Listo!</b> En tu sitio real, este mensaje llegaría al correo de tu equipo y el cliente recibiría una confirmación automática con el detalle de su solicitud.</div>
+</form></div></section>
+</main>
+<footer class="bot"><div class="wrap"><span>© 2026 Brasa &amp; Mar · Marca ficticia de demostración</span><span class="made">Diseño y desarrollo: <a href="../index.html#desarrollo-web">IntegralFlex Suites</a></span></div></footer>
+</body></html>
