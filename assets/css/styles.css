@@ -1918,3 +1918,4 @@ main > section:nth-of-type(even):not(.hero):not(.phero):not(.cta) {
 .dw-btn:hover{text-decoration:underline}
 @media(max-width:1000px){.dw-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.dw-grid{grid-template-columns:1fr}}
+.dw-soft{margin-left:8px;padding:2px 8px;border-radius:999px;background:#f3eefc;color:#7a6cc4;letter-spacing:.04em;font-size:.68rem}
