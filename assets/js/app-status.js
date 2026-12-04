@@ -1,7 +1,7 @@
 // Aplicaciones a pedido: si una app está apagada en el servidor, sus enlaces llevan al formulario
 // para solicitar una versión de prueba, y el formulario queda listo con el producto y el mensaje.
 (function () {
-  const NAMES = {"logisdesk":"LogistFlex","certidesk":"DocumentDesk","crmdesk-pro":"CRMDesk Pro","respelcore":"RespelCore","protocol-controller":"Protocol Controller","transportflex":"TransportFlex","labdesk-pro":"LabDesk Pro","serviceflex":"ServiceDesk Pro","automateflex":"ApprovalDesk Pro","cuentaclara":"Rindex Pro","hotelflex":"PMS-HotelFlex","ferretflex":"FerretFlex","flexmarket":"FlexMarket","surfbigc":"Surf Big-C","fishcool":"FishCool","marketflex":"MarketFlex","legalflex":"LegalFlex"};
+  const NAMES = {"logisdesk":"LogistiDesk Pro","certidesk":"DocumentDesk","crmdesk-pro":"CRMDesk Pro","respelcore":"RespelCore","protocol-controller":"Protocol Controller","transportflex":"TransportFlex","labdesk-pro":"LabDesk Pro","serviceflex":"ServiceDesk Pro","automateflex":"ApprovalDesk Pro","cuentaclara":"Rindex Pro","hotelflex":"PMS-HotelFlex","ferretflex":"FerretFlex","flexmarket":"FlexMarket Chile","surfbigc":"Surf Big-C","fishcool":"FishCool","marketflex":"MarketFlex","legalflex":"LegalFlex"};
   const form = document.getElementById("contactForm");
   const inSub = /\/productos\//.test(location.pathname);
   const formUrl = (slug) => (inSub ? "../index.html" : "") + "?prueba=" + encodeURIComponent(slug) + "#contacto";

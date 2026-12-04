@@ -22,12 +22,12 @@
   {
     "t": "Aplicaciones móviles y uso desde el celular",
     "k": "app celular movil android iphone ios telefono smartphone whatsapp",
-    "x": "Tienen app móvil: ServiceDesk Pro (Android y iPhone, para crear y seguir tickets), ApprovalDesk Pro (app móvil para aprobar flujos) y Rindex Pro (app Android y canal WhatsApp para rendir gastos fotografiando la boleta). La tablet de mesa de FishCool está pensada para tablets. Las demás aplicaciones son web y se usan desde el navegador."
+    "x": "Tienen app móvil: ServiceDesk Pro (Android y iPhone, para crear y seguir tickets), ApprovalDesk Pro (app móvil para aprobar flujos) y Rindex Pro (app Android y canal WhatsApp para rendir gastos fotografiando la boleta). LogistiDesk Pro y FlexMarket Chile se instalan en el celular (Android o iPhone) como app escaneando el código QR de su pantalla de ingreso: LogistiDesk Pro para garita, control de accesos y Mis viajes; FlexMarket Chile con accesos a Caja, Administración y Tienda. La tablet de mesa de FishCool está pensada para tablets. Las demás aplicaciones son web y se usan desde el navegador."
   },
   {
     "t": "Integraciones disponibles",
     "k": "integra integracion sap microsoft 365 office excel power bi api whatsapp erp conectar sincroniza",
-    "x": "Integraciones descritas por aplicación: SAP en CRMDesk Pro (clientes, facturas, cartera, stock y precios), LogistFlex (notas de venta) y RespelCore. Inicio de sesión con Microsoft 365 en la mayoría de las aplicaciones empresariales. Power BI y WhatsApp en Rindex Pro. Exportación a Excel en varias (LogistFlex, CRMDesk Pro, ServiceDesk Pro, Protocol Controller, PMS-HotelFlex). Para otra integración (otro ERP o sistema propio) se evalúa caso a caso con el equipo: contacto@integralflex.cl."
+    "x": "Integraciones descritas por aplicación: SAP en CRMDesk Pro (clientes, facturas, cartera, stock y precios), LogistiDesk Pro (notas de venta) y RespelCore. Inicio de sesión con Microsoft 365 en la mayoría de las aplicaciones empresariales. Power BI y WhatsApp en Rindex Pro. Exportación a Excel en varias (LogistiDesk Pro, CRMDesk Pro, ServiceDesk Pro, Protocol Controller, PMS-HotelFlex). Para otra integración (otro ERP o sistema propio) se evalúa caso a caso con el equipo: contacto@integralflex.cl. LogistiDesk Pro además recibe solicitudes de retiro desde CRMDesk Pro y Salesforce (integración omnicanal: los CRM crean, corrigen y anulan; LogistiDesk Pro informa cada cambio de estado). FlexMarket Chile se integra con Mercado Pago y Webpay para cobrar."
   },
   {
     "t": "Seguridad y alojamiento de los datos",
