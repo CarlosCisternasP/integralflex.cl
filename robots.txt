@@ -1,3 +1,7 @@
+# Búsqueda web de ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 
