@@ -1,0 +1,8 @@
+# Búsqueda web de ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://integralflex.cl/sitemap.xml
