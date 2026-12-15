@@ -35,10 +35,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contactForm');
   if (form) {
     const status = document.getElementById('formStatus');
+    let retryPayload = '', retryId = '';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('.form-submit');
       const data = Object.fromEntries(new FormData(form).entries());
+      const snapshot = JSON.stringify(data);
+      if (snapshot !== retryPayload) {
+        retryPayload = snapshot;
+        retryId = window.crypto?.randomUUID?.() || '';
+      }
+      if (retryId) data.erp_submission_id = retryId;
       btn.disabled = true;
       status.textContent = 'Enviando...';
       status.className = 'form-status';
@@ -55,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : '✓ Mensaje enviado. Te contactaremos pronto.';
           status.classList.add('ok');
           form.reset();
+          retryPayload = retryId = '';
           if (window.__ifxTrial) window.__ifxTrial.clearTrial();
         } else {
           status.textContent = out.error || 'No se pudo enviar. Intenta nuevamente o escríbenos a contacto@integralflex.cl';
