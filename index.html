@@ -11,6 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    @media (min-width: 1101px) and (max-width: 1400px) {
+      .site-header .nav-actions { flex-direction: column; gap: 4px; }
+      .site-header .nav-actions .btn { padding-block: 6px; }
+    }
+  </style>
 </head>
 <body>
   <canvas id="networkCanvas" class="network-canvas"></canvas>
@@ -44,6 +50,7 @@
 
       <div class="nav-actions">
         <a class="btn btn-accent" href="#contacto">Solicitar demo</a>
+        <a class="btn btn-ghost" href="https://erp.integralflex.cl/">Acceso ERP</a>
       </div>
     </div>
   </header>
@@ -865,6 +872,7 @@
         <a href="#demo">Demo comercial</a>
         <a href="/productos/servicesdesk">Soporte informático remoto</a>
         <a href="#contacto">Contacto</a>
+        <a href="https://erp.integralflex.cl/">Acceso ERP</a>
       </nav>
     </div>
     <div class="container footer-bottom">
