@@ -1,3 +1,11 @@
+// Load the consent interface independently of the site's other features.
+if (['integralflex.cl', 'www.integralflex.cl'].includes(location.hostname)) {
+  const analytics = document.createElement('script');
+  analytics.async = true;
+  analytics.src = '/assets/js/analytics.js';
+  document.head.append(analytics);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const revealItems = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
