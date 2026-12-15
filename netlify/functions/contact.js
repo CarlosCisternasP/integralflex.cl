@@ -74,6 +74,14 @@ exports.handler = async (event) => {
       return { statusCode: 502, body: JSON.stringify({ error: "No se pudo enviar el correo. Intenta nuevamente." }) };
     }
 
+    try {
+      const { enqueueContact } = await import("../lib/erp-queue.mjs");
+      await enqueueContact(event, data);
+    } catch {
+      // No romper la recepción por correo ni registrar datos de la solicitud.
+      console.error("[contact] No se pudo guardar la solicitud para el ERP");
+    }
+
     // Solicitudes de prueba: confirmación al interesado y alta en la audiencia de Resend (si está configurada)
     if (esPrueba) {
       const confirm = `
