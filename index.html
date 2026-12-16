@@ -11,12 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <style>
-    @media (min-width: 1101px) and (max-width: 1400px) {
-      .site-header .nav-actions { flex-direction: column; gap: 4px; }
-      .site-header .nav-actions .btn { padding-block: 6px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/ifx-responsive.css" />
+  <script src="/assets/js/ifx-menu.js" defer></script>
 </head>
 <body>
   <canvas id="networkCanvas" class="network-canvas"></canvas>
@@ -29,27 +25,24 @@
     <span>WhatsApp</span>
   </a>
 
-  <header class="site-header">
+  <header class="site-header ifx-site-header">
     <div class="container nav">
-      <a href="#inicio" class="brand">
-        <img src="assets/img/logo-integralflex.png" alt="IntegralFlex Suites" class="brand-logo" />
+      <a href="/#inicio" class="brand">
+        <img src="/assets/img/logo-integralflex.png" alt="IntegralFlex Suites" class="brand-logo" />
       </a>
-
-      <button class="mobile-toggle" aria-label="Abrir menú">☰</button>
-
-      <nav class="main-nav">
-        <a href="#inicio">Inicio</a>
-        <a href="#modulos">Módulos</a>
-        <a href="#demo">Demo</a>
-        <a href="#solucion">Solución</a>
-        <a href="#servicios">Servicios TI</a>
-        <a href="#planes">Precios</a>
-        <a href="#roadmap">Escalabilidad</a>
-        <a href="#contacto">Contacto</a>
+      <button class="ifx-menu-toggle" type="button" aria-controls="ifx-main-nav" aria-expanded="false">Menú <span aria-hidden="true">☰</span></button>
+      <nav class="main-nav" id="ifx-main-nav" aria-label="Principal">
+        <a href="/#inicio">Inicio</a>
+        <a href="/#modulos">Módulos</a>
+        <a href="/#demo">Demo</a>
+        <a href="/#solucion">Solución</a>
+        <a href="/#servicios">Servicios TI</a>
+        <a href="/#planes">Precios</a>
+        <a href="/#roadmap">Escalabilidad</a>
+        <a href="/#contacto">Contacto</a>
       </nav>
-
       <div class="nav-actions">
-        <a class="btn btn-accent" href="#contacto">Solicitar demo</a>
+        <a class="btn btn-accent" href="/#contacto">Solicitar demo</a>
         <a class="btn btn-ghost" href="https://erp.integralflex.cl/">Acceso ERP</a>
       </div>
     </div>
@@ -63,7 +56,7 @@
           <div class="eyebrow">SUITE EMPRESARIAL EN LA NUBE · LISTA PARA OPERAR</div>
           <h1>Desarrollo de sistemas y soporte informático para empresas</h1>
           <p>En IntegralFlex Suites creamos sistemas a medida y ofrecemos una suite de aplicaciones para gestionar operaciones, ventas, documentos, compras, aprobaciones y atención al cliente. También diseñamos páginas web y tiendas online, conectamos sistemas y damos soporte informático externo a empresas en Chile.</p>
-          <p>Nuestro equipo cuenta con <strong>más de 15 años de experiencia en gestión informática multiempresa</strong>. Una de nuestras especialidades es el software para minería, bodegas y gestión de residuos peligrosos. Puedes partir con un módulo, adaptar uno existente o desarrollar un sistema nuevo.</p>
+          <p>Nuestro equipo cuenta con <strong>más de 15 años de experiencia en gestión informática multiempresa</strong>. Nos especializamos en software para minería, bodegas y empresas de gestión de residuos. Puedes partir con un módulo, adaptar uno existente o desarrollar un sistema nuevo.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#modulos">Explorar la suite</a>
@@ -143,7 +136,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-pill">ESPECIALIDAD INDUSTRIAL</span>
-          <h2>Software para minería y empresas de residuos peligrosos</h2>
+          <h2>Software para minería y empresas de gestión de residuos</h2>
           <p>Digitalizamos los registros que conectan la faena, la bodega, el transporte, el laboratorio y la documentación. Podemos partir con un sistema existente o diseñar una aplicación a la medida de tu proceso.</p>
         </div>
         <div class="webdev-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px),1fr))">
@@ -151,7 +144,7 @@
           <article class="webdev-card reveal"><h3>Logística y retiros industriales</h3><p>Programa retiros, asigna transportistas y sigue portería, pesaje y costos con <a href="/productos/logisdesk">LogistiDesk Pro</a>.</p></article>
           <article class="webdev-card reveal"><h3>Análisis, protocolos y certificados</h3><p>Organiza muestras y resultados con <a href="/productos/labdesk-pro">LabDesk Pro</a>, protocolos de calidad con <a href="/productos/protocol-controller">Protocol Controller</a> y certificados de disposición final con <a href="/productos/certidesk">DocumentDesk</a>.</p></article>
         </div>
-        <div class="webdev-cta"><a class="btn btn-accent" href="/servicios/software-industrial/">Ver software industrial para residuos y minería</a></div>
+        <div class="webdev-cta"><a class="btn btn-accent" href="/servicios/software-industrial/">Ver soluciones de software industrial</a></div>
       </div>
     </section>
 
@@ -218,7 +211,7 @@
               <p>Bodegas, inventarios, RESPEL y SUSPEL</p>
             </div>
             <div class="product-body">
-              <p class="card-desc">Bodega general, residuos peligrosos (D.S. 148) y sustancias peligrosas (D.S. 43) por empresa y faena: contenedores con plazos, compatibilidades, retiros, HDS, kardex, compras y etiquetas Zebra.</p>
+              <p class="card-desc">Bodega general, residuos sujetos al D.S. 148 y sustancias peligrosas (D.S. 43) por empresa y faena: contenedores con plazos, compatibilidades, retiros, HDS, kardex, compras y etiquetas Zebra.</p>
               <div class="product-tags">Multibodega • RESPEL • SUSPEL • Kardex • Zebra</div>
               <a href="/productos/respelcore" class="enter-btn enter-green">Ver producto <span>→</span></a>
               <a class="card-manual" href="assets/docs/manual-respelcore.pdf" download>↓ Manual PDF</a>
