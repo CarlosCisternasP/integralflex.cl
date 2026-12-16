@@ -4,11 +4,13 @@ import subprocess,json,re
 from bs4 import BeautifulSoup as B
 idx=B(open('index.html',encoding='utf-8'),'html.parser')
 prods=[]
-for c in idx.select('article'):
+for c in idx.select('article.product-card, article.lf-feature, section.legalflex-feature, article[class*=legal]'):
     links=[a['href'] for a in c.find_all('a',href=True)]
-    page=[l for l in links if l.startswith('productos/')]
+    page=[l.lstrip('/') for l in links if l.lstrip('/').startswith('productos/')]
     if not page:continue
-    slug=page[0].split('/')[1][:-5]
+    slug=page[0].split('/')[1].split('#')[0].split('?')[0]
+    slug=slug[:-5] if slug.endswith('.html') else slug
+    if slug=='disenos-web' or any(p['slug']==slug for p in prods):continue
     name={'legalflex':'LegalFlex'}.get(slug) or c.find(['h3','h2']).get_text(strip=True)
     app=[l for l in links if l.startswith('http')]
     desc=' '.join(p.get_text(' ',strip=True) for p in c.find_all('p'))[:400]
