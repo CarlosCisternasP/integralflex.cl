@@ -1,0 +1,68 @@
+/* Estilos aislados de portada y Software Industrial. */
+.ifx-site-header .nav {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"brand links actions";
+  align-items:center;
+  gap:10px 18px;
+  padding-block:8px;
+}
+.ifx-site-header .brand{grid-area:brand;justify-self:start;min-width:0}
+.ifx-site-header .brand-logo{height:auto;width:clamp(108px,10vw,150px);max-width:100%}
+.ifx-site-header .main-nav{grid-area:links;display:flex;min-width:0;flex-wrap:wrap;gap:2px 4px}
+.ifx-site-header .main-nav a{padding:10px 7px;min-height:38px;line-height:1.23}
+.ifx-site-header .main-nav a::before{left:7px;right:7px}
+.ifx-site-header .nav-actions{grid-area:actions;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;width:auto}
+.ifx-site-header .nav-actions > .btn,
+.ifx-site-header .nav-actions > .vnt-nav{max-width:100%;min-height:42px;margin:0;padding:8px 12px;font-size:.88rem;line-height:1.2}
+.ifx-site-header .nav-actions > .vnt-nav small{display:none}
+.ifx-menu-toggle{grid-area:toggle;display:none;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #7b8a9c;border-radius:6px;color:#0b1f3a;background:#fff;font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.1;cursor:pointer}
+.ifx-site-header :is(a,button):focus-visible{outline:2px solid #0078d4;outline-offset:2px}
+.ifx-site-header .nav-actions .btn,
+:is(body:has(.ifx-site-header) .hero-actions, .ifx-industrial .cta-card, #software-industrial .webdev-cta) .btn {
+  max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;height:auto;
+}
+body:has(.ifx-site-header) main section[id]{scroll-margin-top:7.5rem}
+body:has(.ifx-site-header) .hero-copy,
+body:has(.ifx-site-header) .hero-panel,
+.ifx-industrial .webdev-card,
+body:has(.ifx-site-header) .footer-col{min-width:0}
+body:has(.ifx-site-header) .hero-copy h1,
+.ifx-industrial .phero-copy h1,
+#software-industrial .section-head h2{max-width:27ch;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+body:has(.ifx-site-header) .hero-copy > p,
+.ifx-industrial .phero-copy > p,
+#software-industrial .section-head > p{max-width:65ch;line-height:1.62;text-wrap:pretty;overflow-wrap:anywhere}
+.ifx-industrial .phero{padding-block:clamp(38px,6vw,78px)}
+.ifx-industrial .phero-copy h1{font-size:clamp(2rem,4vw,3.25rem)}
+.ifx-industrial .phero-copy > p {font-size:clamp(1rem,1.7vw,1.125rem)}
+.ifx-industrial .phero-badge{max-width:100%;white-space:normal;line-height:1.4}
+.ifx-industrial .hero-actions{margin-bottom:0}
+#software-industrial .webdev-cta{margin-top:24px}
+#ifx-main-nav a:focus-visible{z-index:1}
+.ifx-industrial #sistemas-industriales .webdev-card{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.ifx-industrial #sistemas-industriales .webdev-card h3{margin:0}
+.ifx-industrial #sistemas-industriales .webdev-card .btn {
+  margin-top:auto; max-width:100%; white-space:normal; text-align:center; overflow-wrap:anywhere;
+}
+.ifx-industrial .cta-copy{min-width:0;overflow-wrap:anywhere}
+body:has(.ifx-site-header) .site-footer .footer-col h4{overflow-wrap:anywhere}
+body:has(.ifx-site-header) .site-footer .footer-btn{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:1279px){
+  .ifx-site-header .nav{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"brand actions" "links links";row-gap:4px}
+  .ifx-site-header .main-nav{justify-content:flex-start}
+}
+@media(max-width:760px){
+  .ifx-site-header .nav{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand toggle" "links links" "actions actions";gap:8px;min-height:0}
+  .ifx-site-header[data-menu-ready] .ifx-menu-toggle{display:inline-flex}
+  .ifx-site-header[data-menu-ready]:not([data-menu-open]) .main-nav{display:none}
+  .ifx-site-header .main-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #e1dfdd;padding-top:4px}
+  .ifx-site-header .main-nav a{min-height:40px;white-space:normal}
+  .ifx-site-header .nav-actions{justify-content:flex-start}
+  body:has(.ifx-site-header) .hero-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  body:has(.ifx-site-header) .hero-actions .btn{flex:1 1 100%}
+  .ifx-industrial .cta-card .btn,#software-industrial .webdev-cta .btn{width:100%}
+  body:has(.ifx-site-header) .site-footer .footer-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
