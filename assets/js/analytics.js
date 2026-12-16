@@ -95,8 +95,11 @@
     const privacy = document.createElement('a');
     privacy.href = 'https://policies.google.com/technologies/partner-sites?hl=es';
     privacy.textContent = 'Cómo usa Google estos datos';
+    const own = document.createElement('a');
+    own.href = '/privacidad/';
+    own.textContent = 'Nuestra política de privacidad';
     const link = document.createElement('p');
-    link.append(privacy);
+    link.append(own, document.createTextNode(' · '), privacy);
     const no = document.createElement('button');
     no.type = 'button';
     no.textContent = 'No permitir';
