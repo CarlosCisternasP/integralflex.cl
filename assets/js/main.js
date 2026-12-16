@@ -4,6 +4,10 @@ if (['integralflex.cl', 'www.integralflex.cl'].includes(location.hostname)) {
   analytics.async = true;
   analytics.src = '/assets/js/analytics.js';
   document.head.append(analytics);
+  const visits = document.createElement('script');
+  visits.async = true;
+  visits.src = '/assets/js/visitas.js';
+  document.head.append(visits);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -46,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         retryId = window.crypto?.randomUUID?.() || '';
       }
       if (retryId) data.erp_submission_id = retryId;
+      try { const ids = window.__ifxVisit && window.__ifxVisit.ids(); if (ids) { data.ifx_vid = ids.vid; data.ifx_sid = ids.sid; window.__ifxVisit.mark('formulario', data.tipo || 'contacto'); } } catch (_) {}
       btn.disabled = true;
       status.textContent = 'Enviando...';
       status.className = 'form-status';

@@ -21,6 +21,11 @@ export function openStore(event) {
     fetch: (url, init) => fetch(url, {...init, signal: AbortSignal.timeout(2500)})});
 }
 
+export function openVisitStore() {
+  return getStore({name: "integralflex-erp-visits-v1", consistency: "strong",
+    fetch: (url, init) => fetch(url, {...init, signal: AbortSignal.timeout(4000)})});
+}
+
 export async function enqueueContact(event, data, store = null) {
   if (!isLiveRequest(event)) return false;
   const accepted = Object.fromEntries(Object.entries(LIMITS).map(([k,n])=>[k,k==="mensaje" ? cap(data[k],n) : cap(data[k],n).replace(/[\r\n\t]/g," ").trim()]));
@@ -29,5 +34,8 @@ export async function enqueueContact(event, data, store = null) {
     ? data.erp_submission_id : randomUUID();
   const tipo = data.tipo === "prueba" ? "prueba" :
     data.tipo === "cotizacion" || /^Solicito cotizaci[oó]n\s*:/i.test(accepted.mensaje) ? "cotizacion" : "contacto";
-  return (store ?? openStore(event)).setJSON("lead/"+id, {id, received_at: new Date().toISOString(), ...accepted, tipo}, {onlyIfNew:true});
+  const visit = {};
+  if (typeof data.ifx_vid === "string" && ID_PATTERN.test(data.ifx_vid)) visit.visitor_id = data.ifx_vid;
+  if (typeof data.ifx_sid === "string" && ID_PATTERN.test(data.ifx_sid)) visit.session_id = data.ifx_sid;
+  return (store ?? openStore(event)).setJSON("lead/"+id, {id, received_at: new Date().toISOString(), ...accepted, tipo, ...visit}, {onlyIfNew:true});
 }

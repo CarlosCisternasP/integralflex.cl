@@ -69,6 +69,7 @@
     choice = next;
     try { localStorage.setItem(key, next); } catch (_) { /* Current page only. */ }
     panel.hidden = true;
+    try { window.dispatchEvent(new CustomEvent('ifx-consent', { detail: next })); } catch (_) {}
     if (control) control.focus({ preventScroll: true });
     if (next === 'yes') {
       if (previous !== 'yes' || !started) startAnalytics();
@@ -90,7 +91,7 @@
     const title = document.createElement('strong');
     title.textContent = '¿Permites las cookies de analítica?';
     const desc = document.createElement('p');
-    desc.textContent = 'Usamos Google Analytics para medir visitas a nuestras páginas públicas, no para publicidad. Es opcional: puedes seguir navegando sin aceptar y cambiar tu decisión en Preferencias de analítica.';
+    desc.textContent = 'Usamos Google Analytics y una medición propia de IntegralFlex para saber qué páginas y aplicaciones se visitan, no para publicidad. Si luego nos escribes, tu recorrido por el sitio se asocia a tu solicitud para atenderte mejor. Es opcional: puedes seguir navegando sin aceptar y cambiar tu decisión en Preferencias de analítica.';
     const privacy = document.createElement('a');
     privacy.href = 'https://policies.google.com/technologies/partner-sites?hl=es';
     privacy.textContent = 'Cómo usa Google estos datos';

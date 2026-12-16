@@ -199,6 +199,7 @@
     body.querySelector(".ifx-chips")?.remove();
     history.push({ role: "user", content: q });
     bubble("user", q);
+    try { window.dispatchEvent(new CustomEvent("ifx-veneti", { detail: { q } })); } catch (_) {}
     input.value = ""; input.style.height = "";
     const t = document.createElement("div");
     t.className = "ifx-msg ifx-bot";
