@@ -12,11 +12,6 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: JSON.stringify({ error: "Método no permitido" }) };
   }
 
-  if (!RESEND_API_KEY) {
-    console.error("Falta RESEND_API_KEY en las variables de entorno de Netlify");
-    return { statusCode: 503, body: JSON.stringify({ error: "El formulario no está disponible en este momento. Escríbenos a contacto@integralflex.cl" }) };
-  }
-
   let data;
   try {
     data = JSON.parse(event.body || "{}");
@@ -52,6 +47,25 @@ exports.handler = async (event) => {
     <p style="font-family:sans-serif;font-size:14px"><strong>Mensaje:</strong><br>${esc(mensaje).replace(/\n/g, "<br>")}</p>
   `;
 
+  // Primero se guarda la solicitud para el ERP: así no se pierde aunque falle el correo
+  // (por ejemplo, si Resend agotó la cuota diaria y responde 429).
+  let saved = null, queue = null;
+  try {
+    queue = await import("../lib/erp-queue.mjs");
+    saved = (await queue.enqueueContact(event, data)) || null;
+  } catch {
+    // Sin registrar datos de la solicitud en los logs.
+    console.error("[contact] No se pudo guardar la solicitud para el ERP");
+  }
+  const ok = { statusCode: 200, body: JSON.stringify({ ok: true }) };
+  const mark = async (sent) => { try { await queue?.markSent(saved, sent); } catch { console.error("[contact] No se pudo marcar el envío"); } };
+
+  if (!RESEND_API_KEY) {
+    console.error("Falta RESEND_API_KEY en las variables de entorno de Netlify");
+    if (saved) return ok; // el ERP enviará el aviso
+    return { statusCode: 503, body: JSON.stringify({ error: "El formulario no está disponible en este momento. Escríbenos a contacto@integralflex.cl" }) };
+  }
+
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -71,17 +85,12 @@ exports.handler = async (event) => {
     if (!res.ok) {
       const err = await res.text();
       console.error("Resend error:", res.status, err);
+      // Si quedó guardada en el ERP, la solicitud está recibida aunque no haya salido el correo.
+      if (saved) return ok; // quedó en el ERP, que reintentará el correo
       return { statusCode: 502, body: JSON.stringify({ error: "No se pudo enviar el correo. Intenta nuevamente." }) };
     }
 
-    try {
-      const { enqueueContact } = await import("../lib/erp-queue.mjs");
-      await enqueueContact(event, data);
-    } catch {
-      // No romper la recepción por correo ni registrar datos de la solicitud.
-      console.error("[contact] No se pudo guardar la solicitud para el ERP");
-    }
-
+    const sent = { aviso: "enviado" };
     // Solicitudes de prueba: confirmación al interesado y alta en la audiencia de Resend (si está configurada)
     if (esPrueba) {
       const confirm = `
@@ -92,11 +101,12 @@ exports.handler = async (event) => {
           <p>La prueba es gratuita por 14 días, sin tarjeta de crédito ni permanencia.</p>
           <p>Saludos,<br>Equipo IntegralFlex Suites<br><a href="https://integralflex.cl">integralflex.cl</a></p>
         </div>`;
-      await fetch("https://api.resend.com/emails", {
+      const conf = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: FROM_EMAIL, to: [email], reply_to: TO_EMAIL, subject: `Recibimos tu solicitud de prueba de ${producto || "IntegralFlex"}`, html: confirm }),
-      }).catch((e) => console.error("Confirmación:", e));
+      }).catch((e) => { console.error("Confirmación:", e); return null; });
+      if (conf?.ok) sent.confirma = "enviado"; // si no, el ERP la reenvía
       if (process.env.RESEND_AUDIENCE_ID) {
         const [first, ...rest] = String(nombre).trim().split(/\s+/);
         await fetch(`https://api.resend.com/audiences/${process.env.RESEND_AUDIENCE_ID}/contacts`, {
@@ -107,9 +117,11 @@ exports.handler = async (event) => {
       }
     }
 
-    return { statusCode: 200, body: JSON.stringify({ ok: true }) };
+    await mark(sent);
+    return ok;
   } catch (e) {
     console.error(e);
+    if (saved) return ok;
     return { statusCode: 500, body: JSON.stringify({ error: "Error interno al enviar el correo" }) };
   }
 };

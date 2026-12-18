@@ -37,5 +37,17 @@ export async function enqueueContact(event, data, store = null) {
   const visit = {};
   if (typeof data.ifx_vid === "string" && ID_PATTERN.test(data.ifx_vid)) visit.visitor_id = data.ifx_vid;
   if (typeof data.ifx_sid === "string" && ID_PATTERN.test(data.ifx_sid)) visit.session_id = data.ifx_sid;
-  return (store ?? openStore(event)).setJSON("lead/"+id, {id, received_at: new Date().toISOString(), ...accepted, tipo, ...visit}, {onlyIfNew:true});
+  // aviso/confirma: el ERP reenvía el correo si el sitio no pudo enviarlo (p. ej., cuota de Resend agotada).
+  const record = {id, received_at: new Date().toISOString(), ...accepted, tipo, ...visit,
+    aviso: "pendiente", confirma: tipo === "prueba" ? "pendiente" : "no"};
+  const target = store ?? openStore(event);
+  await target.setJSON("lead/"+id, record, {onlyIfNew:true});
+  return {id, record, store: target};
+}
+
+// Marca en la cola qué correos sí salieron, para que el ERP no los repita.
+export async function markSent(saved, sent) {
+  if (!saved) return;
+  const record = {...saved.record, ...sent};
+  await saved.store.setJSON("lead/"+saved.id, record);
 }
