@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : '✓ Mensaje enviado. Te contactaremos pronto.';
           status.classList.add('ok');
           form.reset();
+          delete form.dataset.intent;
           retryPayload = retryId = '';
           if (window.__ifxTrial) window.__ifxTrial.clearTrial();
         } else {
@@ -102,6 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const usersEl = document.getElementById('qUsers');
     const fmt = n => 'USD ' + n.toLocaleString('es-CL', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
     const state = {};
+    // Las fichas enlazan al cotizador con un slug conocido. Sin slug válido se mantiene la selección habitual.
+    const quoteProducts = {"logisdesk":"LogistiDesk Pro","certidesk":"DocumentDesk","crmdesk-pro":"CRMDesk Pro","respelcore":"RespelCore","protocol-controller":"Protocol Controller","transportflex":"TransportFlex","labdesk-pro":"LabDesk Pro","serviceflex":"ServiceDesk Pro","automateflex":"ApprovalDesk Pro","cuentaclara":"Rindex Pro","hotelflex":"PMS-HotelFlex","ferretflex":"FerretFlex","flexmarket":"FlexMarket Chile","legalflex":"LegalFlex","fishcool":"FishCool","marketflex":"MarketFlex"};
+    const slug = new URLSearchParams(location.search).get('cotiza');
+    const selectedProduct = Object.prototype.hasOwnProperty.call(quoteProducts, slug) ? quoteProducts[slug] : null;
+    const appInputs = [...quote.querySelectorAll('input[name=qapp]')];
+    if (selectedProduct && appInputs.some(input => input.value === selectedProduct)) {
+      appInputs.forEach(input => { input.checked = input.value === selectedProduct; });
+    }
     function calc() {
       let u = parseInt(usersEl.value, 10);
       if (!Number.isFinite(u) || u < 3) u = 3;
@@ -132,9 +141,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const f = document.getElementById('contactForm');
       if (!f) return;
       if (!state.apps.length) { quote.querySelector('.q-app span').focus?.(); return; }
+      // Cotizar es una acción explícita: no conservar la clasificación ni el aviso de prueba.
+      window.__ifxTrial?.clearTrial();
+      f.dataset.intent = 'cotizacion';
+      const currentUrl = new URL(location.href);
+      if (currentUrl.searchParams.has('prueba')) {
+        currentUrl.searchParams.delete('prueba');
+        currentUrl.hash = 'contacto';
+        history.replaceState(history.state, '', currentUrl);
+      }
       const sel = f.querySelector('select[name=producto]');
       if (sel) sel.value = state.apps.length === 1 ? state.apps[0] : 'Suite completa';
-      f.querySelector('textarea[name=mensaje]').value =
+      const message = f.querySelector('textarea[name=mensaje]');
+      message.dataset.auto = 'quote';
+      message.value =
         `Solicito cotización:\n- Aplicaciones: ${state.apps.join(', ')}\n- Usuarios: ${state.u}\n- Plan ${state.tier.name}: ${fmt(state.tier.price)} por usuario al mes por aplicación\n- Total estimado: ${fmt(state.total)} al mes + IVA`;
       f.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => f.querySelector('input[name=nombre]').focus({ preventScroll: true }), 500);

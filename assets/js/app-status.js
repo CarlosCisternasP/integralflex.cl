@@ -19,10 +19,11 @@
   function prefill(slug, scroll) {
     if (!form) return;
     const name = NAMES[slug]; if (!name) return;
+    form.dataset.intent = "prueba";
     const sel = form.querySelector("select[name=producto]");
     if (sel) sel.value = name;
     const msg = form.querySelector("textarea[name=mensaje]");
-    if (msg && (!msg.value.trim() || msg.dataset.auto === "1")) {
+    if (msg && (!msg.value.trim() || msg.dataset.auto === "1" || msg.dataset.auto === "quote")) {
       msg.value = "Hola, quiero probar " + name + ". Por favor creen mi contacto y habilítenme una versión de prueba para mi empresa.";
       msg.dataset.auto = "1";
     }
@@ -40,6 +41,7 @@
   }
   function clearTrial() {
     if (!form) return;
+    delete form.dataset.intent;
     form.querySelector(".trial-note")?.remove();
     const t = form.querySelector("input[name=tipo]"); if (t) t.value = "";
     const msg = form.querySelector("textarea[name=mensaje]"); if (msg) delete msg.dataset.auto;
@@ -49,7 +51,10 @@
   let offSlugs = new Set();
   if (form) {
     const sel = form.querySelector("select[name=producto]");
+    const msg = form.querySelector("textarea[name=mensaje]");
+    msg?.addEventListener("input", () => { delete msg.dataset.auto; });
     sel?.addEventListener("change", () => {
+      if (form.dataset.intent === "cotizacion") return;
       const slug = Object.keys(NAMES).find((k) => NAMES[k] === sel.value);
       if (slug && offSlugs.has(slug)) prefill(slug, false); else if (form.querySelector(".trial-note")) clearTrial();
     });
