@@ -26,6 +26,22 @@ export function openVisitStore() {
     fetch: (url, init) => fetch(url, {...init, signal: AbortSignal.timeout(4000)})});
 }
 
+export function openChatStore(event) {
+  if (event) connectLambda(event);
+  return getStore({name: "integralflex-erp-chat-v1", consistency: event ? "eventual" : "strong",
+    fetch: (url, init) => fetch(url, {...init, signal: AbortSignal.timeout(2500)})});
+}
+
+// Preguntas al asistente (ya sin correos, teléfonos ni RUT) para que la Veneti interna del ERP vea qué piden los visitantes.
+export async function enqueueChat(event, item, store = null) {
+  if (!isLiveRequest(event) || typeof item?.q !== "string" || !item.q.trim()) return false;
+  const id = randomUUID();
+  const record = {id, received_at: new Date().toISOString(), q: cap(item.q, 400).replace(/[\r\n\t]/g, " "), ok: item.ok !== false,
+    p: Array.isArray(item.p) ? item.p.filter((x) => typeof x === "string").slice(0, 5).map((x) => cap(x, 40)) : [], f: item.f === true};
+  await (store ?? openChatStore(event)).setJSON("chat/" + id, record, {onlyIfNew: true});
+  return id;
+}
+
 export async function enqueueContact(event, data, store = null) {
   if (!isLiveRequest(event)) return false;
   const accepted = Object.fromEntries(Object.entries(LIMITS).map(([k,n])=>[k,k==="mensaje" ? cap(data[k],n) : cap(data[k],n).replace(/[\r\n\t]/g," ").trim()]));

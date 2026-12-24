@@ -38,6 +38,15 @@
   .ifx-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #edebe9}
   .ifx-src a{font-size:12px;text-decoration:none;color:#005a9e;background:#eff6fc;border:1px solid #deecf9;border-radius:999px;padding:2px 9px}
   .ifx-src a:hover{background:#deecf9}
+  .ifx-lead{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #edebe9;position:relative}
+  .ifx-lead strong{font-size:13px;color:#0b1f3a}
+  .ifx-lead input:not([type=checkbox]){border:1px solid #c8c6c4;border-radius:6px;padding:7px 9px;font:14px "Segoe UI",system-ui,sans-serif;color:#1b1b1b;background:#fff;min-width:0}
+  .ifx-lead input:focus{outline:none;border-color:#0078d4;box-shadow:0 0 0 1px #0078d4}
+  .ifx-lead label{font-size:12px;color:#605e5c;display:flex;gap:6px;align-items:flex-start}
+  .ifx-lead button{border:0;border-radius:6px;background:#0078d4;color:#fff;font:600 14px "Segoe UI",system-ui,sans-serif;padding:8px;cursor:pointer}
+  .ifx-lead button:disabled{background:#c8c6c4}
+  .ifx-err{color:#a4262c;font-size:12px}
+  .ifx-done{margin-top:10px;padding:8px 10px;border-radius:8px;background:#dff6dd;color:#0b5a1d;font-size:13px}
   .ifx-chips{display:flex;flex-wrap:wrap;gap:6px}
   .ifx-chip{border:1px solid #c7e0f4;background:#fff;color:#005a9e;border-radius:999px;padding:6px 11px;font:13px "Segoe UI",system-ui,sans-serif;cursor:pointer;text-align:left}
   .ifx-chip:hover{background:#eff6fc}
@@ -96,7 +105,7 @@
     <form class="ifx-form"><label class="sr-only" for="ifxIn" style="position:absolute;left:-9999px">Tu pregunta</label>
       <textarea id="ifxIn" rows="1" maxlength="800" placeholder="Pregúntale a Veneti IA…"></textarea>
       <button class="ifx-send" type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
-    <div class="ifx-foot"><span>Veneti IA puede equivocarse. Para cotizar, usa el formulario.</span><button type="button" class="ifx-reset">Nueva conversación</button></div>`;
+    <div class="ifx-foot"><span>Veneti IA puede equivocarse. Los precios se confirman en la cotización.</span><button type="button" class="ifx-reset">Nueva conversación</button></div>`;
   document.body.append(fab, panel);
   // Si la página tiene el botón flotante de WhatsApp, el asistente se ubica sobre él
   const wa = document.querySelector(".whatsapp-float");
@@ -151,7 +160,45 @@
     return html;
   }
 
-  function bubble(role, text, sources) {
+  const FORM_TITLES = { prueba: "Solicitar prueba gratis", cotizacion: "Pedir cotización", contacto: "Que me contacten" };
+  function leadForm(item) {
+    const f = document.createElement("form");
+    f.className = "ifx-lead";
+    const prod = item.form.producto || "";
+    f.innerHTML = '<strong>' + esc(FORM_TITLES[item.form.tipo] || FORM_TITLES.contacto) + (prod ? " · " + esc(prod) : "") + '</strong>' +
+      '<input name="nombre" required maxlength="120" placeholder="Tu nombre" autocomplete="name" aria-label="Tu nombre">' +
+      '<input name="empresa" maxlength="140" placeholder="Empresa" autocomplete="organization" aria-label="Empresa">' +
+      '<input name="email" type="email" required maxlength="254" placeholder="Correo" autocomplete="email" aria-label="Correo">' +
+      '<input name="telefono" maxlength="48" placeholder="Teléfono (opcional)" autocomplete="tel" aria-label="Teléfono">' +
+      '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+      '<label><input type="checkbox" required><span>Acepto que IntegralFlex use estos datos para responder mi solicitud (<a href="/privacidad/" target="_blank" rel="noopener">privacidad</a>).</span></label>' +
+      '<button type="submit">Enviar</button><small class="ifx-err" role="alert"></small>';
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Enviando…";
+      const v = Object.fromEntries(new FormData(f));
+      const asked = history.filter((m) => m.role === "user").slice(-3).map((m) => "- " + m.content).join("\n");
+      const data = { nombre: v.nombre, empresa: v.empresa, email: v.email, telefono: v.telefono, producto: prod, tipo: item.form.tipo, website: v.website,
+        mensaje: (item.form.tipo === "cotizacion" ? "Solicito cotización: " : "") + "Solicitud desde el chat de Veneti IA. Lo que consultó:\n" + asked.slice(0, 1500) };
+      try { const ids = window.__ifxVisit && window.__ifxVisit.ids(); if (ids) { data.ifx_vid = ids.vid; data.ifx_sid = ids.sid; window.__ifxVisit.mark("formulario", data.tipo); } } catch (_) {}
+      try {
+        const res = await fetch("/.netlify/functions/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || "No se pudo enviar.");
+        item.form.sent = true; save();
+        const done = document.createElement("div");
+        done.className = "ifx-done";
+        done.textContent = "¡Listo, " + String(v.nombre).trim().split(/\s+/)[0] + "! Recibimos tu solicitud. El equipo te escribirá a " + v.email + (item.form.tipo === "prueba" ? " con el acceso a la prueba." : ".");
+        f.replaceWith(done);
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "Enviar";
+        f.querySelector(".ifx-err").textContent = (err && err.message) || "No se pudo enviar. Escríbenos a contacto@integralflex.cl.";
+      }
+    });
+    return f;
+  }
+
+  function bubble(role, text, sources, item) {
     const d = document.createElement("div");
     d.className = "ifx-msg " + (role === "user" ? "ifx-user" : "ifx-bot");
     if (role === "user") d.textContent = text; else d.innerHTML = md(text);
@@ -167,6 +214,7 @@
       });
       d.appendChild(s);
     }
+    if (item && item.form && !item.form.sent) d.appendChild(leadForm(item));
     body.appendChild(d);
     body.scrollTop = body.scrollHeight;
     return d;
@@ -188,7 +236,7 @@
 
   function render() {
     welcome();
-    history.forEach((m) => bubble(m.role, m.content, m.sources));
+    history.forEach((m) => bubble(m.role, m.content, m.sources, m));
   }
 
   let busy = false;
@@ -214,8 +262,9 @@
       const data = await res.json().catch(() => ({}));
       t.remove();
       if (!res.ok || !data.answer) throw new Error(data.error || "No pude responder ahora. Escríbenos a contacto@integralflex.cl.");
-      history.push({ role: "assistant", content: data.answer, sources: data.sources || [] });
-      bubble("assistant", data.answer, data.sources);
+      const item = { role: "assistant", content: data.answer, sources: data.sources || [], form: data.form && FORM_TITLES[data.form.tipo] ? { tipo: data.form.tipo, producto: String(data.form.producto || "").slice(0, 80) } : null };
+      history.push(item);
+      bubble("assistant", data.answer, data.sources, item);
     } catch (e) {
       t.remove();
       history.pop();

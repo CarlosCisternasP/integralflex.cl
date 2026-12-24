@@ -77,13 +77,23 @@ function retrieve(query) {
   return pick;
 }
 
-// ---------- cálculo de precios determinista ----------
-const TIERS = [[3, 5, "Básico", 15.9], [6, 15, "Profesional", 12.9], [16, 50, "Enterprise", 9.9], [51, 1e9, "Premium", 6.9]];
+// ---------- cálculo de precios determinista (paquetes mensuales por aplicación; mismos valores que el ERP) ----------
+const PLANS = [{ name: "Básico", max: 5, usd: 79.5 }, { name: "Profesional", max: 15, usd: 193.5 }, { name: "Enterprise", max: 50, usd: 495 }];
+const PREMIUM = { name: "Premium", base: 495, perUser: 6.9 }; // más de 50 usuarios: USD 495 + USD 6,9 por cada usuario sobre 50
+const MIN_USERS = 3;
 const SUPPORT = [["Remoto Esencial", 15.9, 13.9, 11.9], ["Remoto Pro", 24.9, 21.9, 18.9], ["Integral 24/7", 34.9, 29.9, 25.9]];
-const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString("es-CL", { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 1 });
+const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString("es-CL", { minimumFractionDigits: n % 1 ? (Math.round(n * 100) % 10 ? 2 : 1) : 0, maximumFractionDigits: 2 });
+function planFor(n) {
+  const u = Math.max(n, MIN_USERS);
+  const p = PLANS.find((x) => u <= x.max);
+  const top = PLANS[PLANS.length - 1].max;
+  return p ? { name: p.name, usd: p.usd, label: `${p.name} (hasta ${p.max} usuarios)` }
+    : { name: PREMIUM.name, usd: Math.round((PREMIUM.base + (u - top) * PREMIUM.perUser) * 100) / 100, label: `${PREMIUM.name} (USD ${fmt(PREMIUM.base)} + ${u - top} x USD ${fmt(PREMIUM.perUser)})` };
+}
+const PLAN_TEXT = PLANS.map((p) => `${p.name} hasta ${p.max} usuarios USD ${fmt(p.usd)}`).join("; ") + `; ${PREMIUM.name} más de ${PLANS[PLANS.length - 1].max} usuarios USD ${fmt(PREMIUM.base)} más USD ${fmt(PREMIUM.perUser)} por cada usuario sobre ${PLANS[PLANS.length - 1].max}`;
 function priceNote(text) {
   const nq = norm(text);
-  const m = nq.match(/(\d{1,4})\s*(usuario|persona|colaborador|trabajador|empleado|chofer|conductor|vendedor|equipo|computador|pc|agente|ejecutivo|abogado|tecnico|funcionario|integrante|licencia)/);
+  const m = nq.match(/(\d{1,4})\s*(usuario|persona|colaborador|trabajador|empleado|chofer|conductor|vendedor|equipo|computador|pc|agente|ejecutivo|abogado|tecnico|funcionario|integrante|licencia|coordinador)/);
   if (!m) return "";
   const n = parseInt(m[1], 10);
   if (/soporte|remoto|mesa de ayuda|computador|equipos/.test(nq)) {
@@ -91,10 +101,9 @@ function priceNote(text) {
     return "Cálculo de referencia para el soporte remoto con " + n + " usuarios (usa exactamente estos valores): " +
       SUPPORT.map((s) => s[0] + " USD " + fmt(s[i]) + " x " + n + " = USD " + fmt(s[i] * n) + " al mes").join("; ") + (n < 5 ? ". El mínimo del soporte es 5 usuarios." : ".");
   }
-  const u = Math.max(n, 3);
-  const t = TIERS.find((x) => u >= x[0] && u <= x[1]);
-  return "Cálculo de referencia por aplicación con " + n + " usuarios (usa exactamente estos valores): plan " + t[2] + ", " + u + " x USD " + fmt(t[3]) + " = USD " + fmt(u * t[3]) +
-    " al mes por cada aplicación" + (n < 3 ? " (mínimo 3 usuarios)" : "") + ". Si son 2 aplicaciones con los mismos usuarios, el total es USD " + fmt(2 * u * t[3]) + " al mes.";
+  const p = planFor(n);
+  return "Cálculo de referencia por aplicación con " + n + " usuarios (usa exactamente estos valores): plan " + p.label + ": USD " + fmt(p.usd) +
+    " al mes por cada aplicación, más IVA" + (n < MIN_USERS ? " (mínimo " + MIN_USERS + " usuarios)" : "") + ". Si son 2 aplicaciones, el total es USD " + fmt(2 * p.usd) + " al mes.";
 }
 
 // ---------- prompt ----------
@@ -102,7 +111,7 @@ const catalog = (off) => KB.products.map((p) => `- ${p.name}: ${p.desc} | Págin
 const ON_REQUEST = (names, slugs) => names.length ? `
 
 Aplicaciones que hoy se habilitan solo a pedido: ${names.join(", ")}.
-Si el visitante pregunta por una de ellas o quiere entrar o probarla, sigue recomendándola normalmente, pero explícale que para usarla debe completar el formulario de contacto: el equipo creará su contacto y le habilitará una versión de prueba con acceso. Incluye SIEMPRE en esa misma respuesta el enlace como [Solicitar versión de prueba](URL), sin preguntar si lo quiere; deja el formulario listo: ${slugs.map((s, i) => names[i] + " → https://integralflex.cl/?prueba=" + s + "#contacto").join("; ")}. No entregues la URL directa de esas aplicaciones.` : "";
+Si el visitante pregunta por una de ellas o quiere entrar o probarla, sigue recomendándola normalmente, pero explícale que para usarla debe completar el formulario de contacto: el equipo creará su contacto y le habilitará una versión de prueba con acceso. Incluye SIEMPRE en esa misma respuesta la marca [[formulario:prueba|NOMBRE DE LA APLICACIÓN]] para que deje sus datos en el chat. No entregues la URL directa de esas aplicaciones.` : "";
 
 const SYSTEM_BASE = `Te llamas Veneti IA y eres el asistente comercial de IntegralFlex Suites (integralflex.cl), empresa chilena que desarrolla aplicaciones empresariales. Atiendes a potenciales clientes que visitan el sitio. Tu objetivo es entender qué necesitan, recomendar la aplicación correcta y llevarlos a una prueba gratis, una demo o una cotización.
 
@@ -111,8 +120,9 @@ Cómo responder:
 - Respuestas cortas: idealmente 60 a 120 palabras. Usa viñetas solo si comparas o enumeras.
 - Recomienda como máximo 2 aplicaciones, las más pertinentes al caso, explicando en una frase por qué le sirven a ESE cliente (su rubro, su problema), no una lista de funciones.
 - Si el cliente es vago ("¿qué hacen?", "necesito un sistema"), responde en 2 o 3 frases y hazle UNA pregunta para entender su rubro o proceso.
+- Cuando el visitante quiera probar una aplicación, pedir una cotización o una demo, o que lo contacten, ofrécele dejar sus datos aquí mismo en el chat y agrega al final de tu respuesta, en una línea aparte, exactamente [[formulario:TIPO|PRODUCTO]], donde TIPO es prueba, cotizacion o contacto y PRODUCTO es el nombre exacto de la aplicación del catálogo (o vacío). El chat mostrará un formulario breve; no pidas nombre, correo ni teléfono en el texto. Usa esta marca como máximo una vez por respuesta y solo cuando haya interés concreto.
 - Termina con un siguiente paso concreto y variado según el caso: probar gratis 14 días o pedir demo en [el formulario](https://integralflex.cl/#contacto), cotizar en [el cotizador](https://integralflex.cl/#cotizar), ver la página o el manual de la aplicación, o una pregunta para avanzar. No repitas el correo de contacto en cada respuesta: úsalo cuando no sepas algo o cuando el cliente quiera formalizar.
-- Precios: los únicos valores válidos son los de la tabla de planes (Básico 3-5 usuarios USD 15,9; Profesional 6-15 USD 12,9; Enterprise 16-50 USD 9,9; Premium 51+ USD 6,9, por usuario al mes y por aplicación) y la tabla del soporte remoto. Si recibes un bloque <calculo>, copia esos números tal cual; no hagas tu propio cálculo.
+- Precios: cada aplicación se cobra por paquete mensual según cuántos usuarios la usan: ${PLAN_TEXT}; valores en USD más IVA, mínimo ${MIN_USERS} usuarios. Si el equipo crece y supera el paquete, pasa al siguiente. Para el soporte remoto usa su tabla. Si recibes un bloque <calculo>, copia esos números tal cual; no hagas tu propio cálculo. Si un fragmento de manual muestra precios por usuario distintos, manda esta regla.
 - Enlaces: usa solo las URL del catálogo, de los fragmentos o estas: formulario https://integralflex.cl/#contacto, cotizador https://integralflex.cl/#cotizar, soporte remoto https://integralflex.cl/productos/servicesdesk.html. No inventes URL (por ejemplo, no existe integralflex.cl/productos como catálogo; el catálogo está en https://integralflex.cl/#modulos).
 
 Reglas de contenido:
@@ -135,8 +145,9 @@ Veneti IA: ¡Hola! En IntegralFlex desarrollamos aplicaciones en la nube para á
 
 Visitante: Tenemos una ferretería con 8 vendedores, ¿cuánto sale?
 Veneti IA: Para una ferretería te sirve **FerretFlex**: punto de venta con código de barras, inventario en tiempo real y tienda online integrada en un solo sistema ([ver FerretFlex](https://integralflex.cl/productos/ferretflex.html)).
-Con 8 usuarios quedas en el plan **Profesional**: 8 x USD 12,9 = **USD 103,2 al mes**, con 14 días de prueba gratis sin tarjeta.
-¿Quieres probarla? Déjanos tus datos en [el formulario](https://integralflex.cl/#contacto) y el equipo te habilita la prueba.
+Con 8 usuarios quedas en el paquete **Profesional** (hasta 15 usuarios): **USD 193,5 al mes** más IVA, con 14 días de prueba gratis sin tarjeta.
+Si quieres probarla, déjame tus datos aquí y el equipo te habilita la prueba.
+[[formulario:prueba|FerretFlex]]
 
 Visitante: ¿Pueden instalarlo en nuestros servidores?
 Veneti IA: Nuestras aplicaciones funcionan solo en la nube: no se instalan en servidores propios, y así no tienes que preocuparte de mantención, actualizaciones ni respaldos. Además, te acompañamos en la puesta en marcha con la carga inicial y la capacitación del equipo.
@@ -181,6 +192,17 @@ async function askOpenAI(msgs, SYSTEM) {
   if (!res.ok) { console.error("OpenAI error:", res.status, (await res.text()).slice(0, 500)); return null; }
   const out = await res.json();
   return ((out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content) || "").trim();
+}
+
+// ---------- registro de consultas para Veneti IA interna (sin datos personales; solo en producción) ----------
+const MISS = /(lo confirma el equipo|no tengo (esa |ese )?(informaci|dato)|no est[aá] en (la|mi) informaci|no cuento con|no puedo confirmar)/i;
+const redact = (t) => String(t || "").replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[correo]").replace(/\+?\d[\d .-]{7,}\d/g, "[número]")
+  .replace(/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/g, "[rut]").replace(/\s+/g, " ").trim().slice(0, 400);
+async function logQuestion(event, question, answer, products, form) {
+  try {
+    const q = await import("../lib/erp-queue.mjs");
+    await q.enqueueChat(event, { q: redact(question.replace(/^[\s\S]*Pregunta del visitante:\s*/, "")), ok: !MISS.test(answer || ""), p: products.slice(0, 5), f: form });
+  } catch { console.error("[assistant] No se pudo registrar la consulta"); }
 }
 
 exports.handler = async (event) => {
@@ -228,18 +250,24 @@ exports.handler = async (event) => {
     if (answer === null) {
       return json(502, { error: "El asistente no está disponible en este momento. Escríbenos a contacto@integralflex.cl." }, origin);
     }
-    // Si habla de una app a pedido, el enlace al formulario debe dejarla preseleccionada
-    const offHit = offList.find((p) => norm(answer || "").includes(norm(p.name)));
-    if (offHit) {
-      answer = answer.replace(/https:\/\/integralflex\.cl\/#contacto/g, `https://integralflex.cl/?prueba=${offHit.slug}#contacto`);
-      if (!answer.includes("?prueba=")) answer += `\n\n[Solicitar versión de prueba de ${offHit.name}](https://integralflex.cl/?prueba=${offHit.slug}#contacto)`;
+    // Formulario en el chat: el modelo deja una marca y el sitio muestra los campos (los datos los escribe el visitante).
+    let form = null;
+    const mk = (answer || "").match(/\[\[formulario:(prueba|cotizacion|contacto)\|([^\]\n]{0,80})\]\]/i);
+    answer = (answer || "").replace(/\[\[formulario:[^\]]*\]\]/gi, "").trim();
+    const offHit = offList.find((p) => norm(answer).includes(norm(p.name)));
+    if (mk) {
+      const prod = KB.products.find((p) => norm(p.name) === norm(mk[2].trim()));
+      form = { tipo: mk[1].toLowerCase(), producto: prod ? prod.name : "" };
     }
+    // Si habla de una app a pedido, el formulario de prueba va con ella preseleccionada
+    if (offHit && (!form || form.tipo === "prueba")) form = { tipo: "prueba", producto: offHit.name };
     const na = norm(answer || "");
     const sources = KB.products
       .filter((p) => na.includes(norm(p.name)) || na.includes("/productos/" + p.slug + ".html"))
       .slice(0, 3)
       .map((p) => ({ name: p.name, page: p.page, manual: p.manual }));
-    return json(200, { answer: answer || "No pude generar una respuesta. Intenta reformular la pregunta.", sources }, origin);
+    await logQuestion(event, last.content, answer, sources.map((x) => x.name), !!form);
+    return json(200, { answer: answer || "No pude generar una respuesta. Intenta reformular la pregunta.", sources, form }, origin);
   } catch (e) {
     console.error(e);
     return json(500, { error: "Error interno del asistente." }, origin);

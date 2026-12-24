@@ -12,7 +12,7 @@
  {
   "t": "Precios de las aplicaciones y cómo calcular",
   "k": "precio precios valor cuesta costo cobro tarifa plan planes usuarios mensual cotizar cotizacion total dolares usd",
-  "x": "Cada aplicación se cobra por separado, por usuario y por mes, en dólares (USD), según la cantidad de usuarios de esa aplicación: Básico 3 a 5 usuarios: USD 15,9 por usuario/mes. Profesional 6 a 15 usuarios: USD 12,9. Enterprise 16 a 50 usuarios: USD 9,9. Premium 51 o más usuarios: USD 6,9. El mínimo es 3 usuarios. Ejemplos: 10 usuarios de una aplicación = 10 x 12,9 = USD 129 al mes. 2 aplicaciones con 20 usuarios cada una = 2 x 20 x 9,9 = USD 396 al mes. 60 usuarios = 60 x 6,9 = USD 414 al mes. El cotizador del sitio calcula el total combinando aplicaciones: https://integralflex.cl/#cotizar. Surf Big-C es gratuita (uso personal, no empresarial)."
+  "x": "Cada aplicación se cobra por separado con un precio fijo mensual en dólares (USD) más IVA, según el paquete que cubre a sus usuarios: Básico hasta 5 usuarios USD 79,5 al mes. Profesional hasta 15 usuarios USD 193,5. Enterprise hasta 50 usuarios USD 495. Premium más de 50 usuarios: USD 495 más USD 6,9 por cada usuario sobre 50. Si el equipo crece y supera el paquete, pasa al siguiente. Ejemplos: 10 usuarios de una aplicación = paquete Profesional, USD 193,5 al mes. 2 aplicaciones con 20 usuarios cada una = 2 x USD 495 = USD 990 al mes. 60 usuarios = 495 + 10 x 6,9 = USD 564 al mes. El cotizador del sitio calcula el total combinando aplicaciones: https://integralflex.cl/#cotizar. Surf Big-C es gratuita (uso personal, no empresarial)."
  },
  {
   "t": "Soporte remoto ServiceDesk (servicio)",
@@ -37,7 +37,7 @@
  {
   "t": "Facturación, moneda y formas de pago",
   "k": "factura facturacion pago pagar pesos clp moneda transferencia boleta contrato orden de compra",
-  "x": "IntegralFlex emite factura por el servicio. Los precios se publican en dólares (USD) por usuario al mes, y también se puede pagar en pesos chilenos. Los detalles del contrato u orden de compra se coordinan con el equipo comercial al formalizar: contacto@integralflex.cl o el formulario https://integralflex.cl/#contacto."
+  "x": "IntegralFlex emite factura por el servicio. Los precios se publican en dólares (USD) por paquete mensual de cada aplicación, y se factura y paga en pesos chilenos. Los detalles del contrato u orden de compra se coordinan con el equipo comercial al formalizar: contacto@integralflex.cl o el formulario https://integralflex.cl/#contacto."
  },
  {
   "t": "Implementación, capacitación y puesta en marcha",

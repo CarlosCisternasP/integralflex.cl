@@ -1,5 +1,5 @@
 import { createPublicKey, randomUUID, verify } from "node:crypto";
-import { ID_PATTERN, isLiveRequest, openStore, openVisitStore } from "./erp-queue.mjs";
+import { ID_PATTERN, isLiveRequest, openChatStore, openStore, openVisitStore } from "./erp-queue.mjs";
 
 const BUILD_PUBLIC_KEY = "MCowBQYDK2VwAyEALiC0oPGPYihNfXOcP/QbaIQl1tZfWlfo8THi3eivR2w="; // Public Ed25519 PEM/SPKI can be set here or via Functions env.
 const PREFIX = "IFX-ERP-INTAKE-V1";
@@ -32,7 +32,7 @@ function signedBody(event, key, now) {
   } catch { return null; }
 }
 
-export const makeHandler = ({storeFactory=()=>openStore(), visitStoreFactory=()=>openVisitStore(), publicKey=()=>process.env.IFX_ERP_INTAKE_PUBKEY||BUILD_PUBLIC_KEY, now=Date.now}={}) => async (event) => {
+export const makeHandler = ({storeFactory=()=>openStore(), visitStoreFactory=()=>openVisitStore(), chatStoreFactory=()=>openChatStore(), publicKey=()=>process.env.IFX_ERP_INTAKE_PUBKEY||BUILD_PUBLIC_KEY, now=Date.now}={}) => async (event) => {
   if (event.httpMethod!=="POST") return error(405);
   if (!isLiveRequest(event)) return error(404);
   const body = signedBody(event,readKey(publicKey()),now());
@@ -44,7 +44,9 @@ export const makeHandler = ({storeFactory=()=>openStore(), visitStoreFactory=()=
       !query.ids.every(id=>typeof id==="string"&&ID_PATTERN.test(id)))) return error(400);
   if (query.op==="ack_visits" && (!Array.isArray(query.ids)||!query.ids.length||query.ids.length>100||
       !query.ids.every(id=>typeof id==="string"&&ID_PATTERN.test(id)))) return error(400);
-  if (!["pull","ack","probe","pull_visits","ack_visits"].includes(query.op)) return error(400);
+  if (query.op==="ack_chat" && (!Array.isArray(query.ids)||!query.ids.length||query.ids.length>100||
+      !query.ids.every(id=>typeof id==="string"&&ID_PATTERN.test(id)))) return error(400);
+  if (!["pull","ack","probe","pull_visits","ack_visits","pull_chat","ack_chat"].includes(query.op)) return error(400);
 
   try {
     if (query.op==="pull_visits" || query.op==="ack_visits") {
@@ -59,6 +61,20 @@ export const makeHandler = ({storeFactory=()=>openStore(), visitStoreFactory=()=
         if (keys.length>=100) break;
       }
       const values=await Promise.all(keys.slice(0,100).map(k=>visits.get(k,{type:"json",consistency:"strong"})));
+      return response(200,{items:values.filter(Boolean)});
+    }
+    if (query.op==="pull_chat" || query.op==="ack_chat") {
+      const chat=chatStoreFactory(event);
+      if (query.op==="ack_chat") {
+        await Promise.all([...new Set(query.ids)].map(id=>chat.delete("chat/"+id)));
+        return response(200,{ok:true});
+      }
+      const keys=[];
+      for await (const page of chat.list({prefix:"chat/",paginate:true})) {
+        for (const row of page.blobs) if (ID_PATTERN.test(row.key.slice(5))) keys.push(row.key);
+        if (keys.length>=100) break;
+      }
+      const values=await Promise.all(keys.slice(0,100).map(k=>chat.get(k,{type:"json",consistency:"strong"})));
       return response(200,{items:values.filter(Boolean)});
     }
     const store=storeFactory(event);

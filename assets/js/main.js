@@ -94,12 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const quote = document.getElementById('cotizar');
   if (quote) {
+    // Paquetes mensuales por aplicación (mismos valores que el ERP y el asistente Veneti IA)
     const TIERS = [
-      { name: 'Básico', min: 3, max: 5, price: 15.9 },
-      { name: 'Profesional', min: 6, max: 15, price: 12.9 },
-      { name: 'Enterprise', min: 16, max: 50, price: 9.9 },
-      { name: 'Premium', min: 51, max: Infinity, price: 6.9 }
+      { name: 'Básico', min: 3, max: 5, price: 79.5 },
+      { name: 'Profesional', min: 6, max: 15, price: 193.5 },
+      { name: 'Enterprise', min: 16, max: 50, price: 495 },
+      { name: 'Premium', min: 51, max: Infinity, price: 495, perUser: 6.9 }
     ];
+    const packagePrice = (tier, u) => tier.perUser ? Math.round((tier.price + tier.perUser * (u - 50)) * 100) / 100 : tier.price;
     const usersEl = document.getElementById('qUsers');
     const fmt = n => 'USD ' + n.toLocaleString('es-CL', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
     const state = {};
@@ -116,12 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!Number.isFinite(u) || u < 3) u = 3;
       const tier = TIERS.find(x => u >= x.min && u <= x.max);
       const apps = [...quote.querySelectorAll('input[name=qapp]:checked')].map(i => i.value);
-      const per = Math.round(u * tier.price * 100) / 100;
+      const per = packagePrice(tier, u);
       const total = Math.round(per * apps.length * 100) / 100;
       document.getElementById('qPlan').textContent = tier.name;
-      document.getElementById('qUnit').textContent = fmt(tier.price);
+      document.getElementById('qUnit').textContent = fmt(per);
       document.getElementById('qLines').innerHTML = apps.length
-        ? apps.map(a => `<div><span>${a} · ${u} usuarios</span><span>${fmt(per)}</span></div>`).join('')
+        ? apps.map(a => `<div><span>${a} · ${u} usuarios (paquete ${tier.name})</span><span>${fmt(per)}</span></div>`).join('')
         : '<div class="quote-empty">Selecciona al menos una aplicación.</div>';
       document.getElementById('qTotal').textContent = fmt(total);
       document.getElementById('qAnnual').textContent = apps.length ? `${fmt(Math.round(total * 12 * 100) / 100)} al año` : '';
@@ -155,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = f.querySelector('textarea[name=mensaje]');
       message.dataset.auto = 'quote';
       message.value =
-        `Solicito cotización:\n- Aplicaciones: ${state.apps.join(', ')}\n- Usuarios: ${state.u}\n- Plan ${state.tier.name}: ${fmt(state.tier.price)} por usuario al mes por aplicación\n- Total estimado: ${fmt(state.total)} al mes + IVA`;
+        `Solicito cotización:\n- Aplicaciones: ${state.apps.join(', ')}\n- Usuarios: ${state.u}\n- Paquete ${state.tier.name}: ${fmt(packagePrice(state.tier, state.u))} al mes por aplicación\n- Total estimado: ${fmt(state.total)} al mes + IVA`;
       f.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => f.querySelector('input[name=nombre]').focus({ preventScroll: true }), 500);
     });
