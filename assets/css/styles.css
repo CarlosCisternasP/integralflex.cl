@@ -1935,3 +1935,9 @@ main > section:nth-of-type(even):not(.hero):not(.phero):not(.cta) {
 .webdev-see{background:#ffd36e!important;color:var(--navy)!important;border:0!important;font-weight:700!important}
 .webdev-see:hover{background:#ffc53d!important}
 @media(max-width:900px){.webdev-showcase{grid-template-columns:1fr;padding:24px}.wds-thumbs{transform:none}}
+
+/* Distribución de las nuevas secciones editoriales: solo estas tarjetas. */
+#preguntas-frecuentes .feature-grid,
+#elegir-software-industrial .webdev-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
