@@ -94,16 +94,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const quote = document.getElementById('cotizar');
   if (quote) {
-    // Paquetes mensuales por aplicación (mismos valores que el ERP y el asistente Veneti IA)
-    const TIERS = [
-      { name: 'Básico', min: 3, max: 5, price: 79.5 },
-      { name: 'Profesional', min: 6, max: 15, price: 193.5 },
-      { name: 'Enterprise', min: 16, max: 50, price: 495 },
-      { name: 'Premium', min: 51, max: Infinity, price: 495, perUser: 6.9 }
-    ];
-    const packagePrice = (tier, u) => tier.perUser ? Math.round((tier.price + tier.perUser * (u - 50)) * 100) / 100 : tier.price;
+    // Tarifas comerciales mensuales por aplicación en pesos chilenos (CLP).
+    const TIERS = [{"key":"basic","name":"Básico","max":5,"price":149990,"detail":"Guía al administrador designado hasta la puesta en marcha · Soporte por correo y actualizaciones"},{"key":"professional","name":"Profesional","max":20,"price":299990,"detail":"Integración entre aplicaciones compatibles de la suite · Soporte prioritario y capacitación inicial"},{"key":"business","name":"Business","max":50,"price":399990,"detail":"Acompañamiento hasta la puesta en marcha · Validación de operatividad con el equipo"},{"key":"erp","name":"ERP","max":null,"price":599990,"detail":"Acompañamiento en terreno · Asesorías operacionales y de gestión durante la implementación"}];
     const usersEl = document.getElementById('qUsers');
-    const fmt = n => 'USD ' + n.toLocaleString('es-CL', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
+    const planEl = document.getElementById('qPlanChoice');
+    const fmt = n => '$' + n.toLocaleString('es-CL', { maximumFractionDigits: 0 }) + ' CLP';
     const state = {};
     // Las fichas enlazan al cotizador con un slug conocido. Sin slug válido se mantiene la selección habitual.
     const quoteProducts = {"logisdesk":"LogistiDesk Pro","certidesk":"DocumentDesk","crmdesk-pro":"CRMDesk Pro","respelcore":"RespelCore","protocol-controller":"Protocol Controller","transportflex":"TransportFlex","labdesk-pro":"LabDesk Pro","serviceflex":"ServiceDesk Pro","automateflex":"ApprovalDesk Pro","cuentaclara":"Rindex Pro","hotelflex":"PMS-HotelFlex","ferretflex":"FerretFlex","flexmarket":"FlexMarket Chile","legalflex":"LegalFlex","fishcool":"FishCool","marketflex":"MarketFlex"};
@@ -115,18 +110,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function calc() {
       let u = parseInt(usersEl.value, 10);
-      if (!Number.isFinite(u) || u < 3) u = 3;
-      const tier = TIERS.find(x => u >= x.min && u <= x.max);
+      if (!Number.isSafeInteger(u) || u < 1) u = 1;
+      const recommended = TIERS.find(x => x.max === null || u <= x.max);
+      const requested = TIERS.find(x => x.key === planEl.value);
+      const tier = requested && (requested.max === null || u <= requested.max) ? requested : recommended;
+      const adjusted = requested && requested !== tier;
+      if (adjusted) planEl.value = 'auto';
+      document.getElementById('qPlanDetail').textContent = (adjusted ? 'Se ajustó el plan a la cantidad de usuarios. ' : '') + tier.detail;
       const apps = [...quote.querySelectorAll('input[name=qapp]:checked')].map(i => i.value);
-      const per = packagePrice(tier, u);
-      const total = Math.round(per * apps.length * 100) / 100;
+      const per = tier.price;
+      const total = per * apps.length;
       document.getElementById('qPlan').textContent = tier.name;
       document.getElementById('qUnit').textContent = fmt(per);
       document.getElementById('qLines').innerHTML = apps.length
         ? apps.map(a => `<div><span>${a} · ${u} usuarios (paquete ${tier.name})</span><span>${fmt(per)}</span></div>`).join('')
         : '<div class="quote-empty">Selecciona al menos una aplicación.</div>';
       document.getElementById('qTotal').textContent = fmt(total);
-      document.getElementById('qAnnual').textContent = apps.length ? `${fmt(Math.round(total * 12 * 100) / 100)} al año` : '';
+      document.getElementById('qAnnual').textContent = apps.length ? `${fmt(total * 12)} al año` : '';
       document.querySelectorAll('.pricing-4 .price-card').forEach(c => {
         c.classList.toggle('is-current', c.querySelector('.price-tag').textContent === tier.name);
       });
@@ -134,9 +134,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     quote.addEventListener('change', calc);
     usersEl.addEventListener('input', calc);
-    usersEl.addEventListener('blur', () => { if (!(parseInt(usersEl.value, 10) >= 3)) usersEl.value = 3; calc(); });
+    usersEl.addEventListener('blur', () => { if (!(Number.isSafeInteger(Number(usersEl.value)) && Number(usersEl.value) >= 1)) usersEl.value = 1; calc(); });
     quote.querySelectorAll('.q-step').forEach(b => b.addEventListener('click', () => {
-      usersEl.value = Math.max(3, (parseInt(usersEl.value, 10) || 3) + Number(b.dataset.step));
+      usersEl.value = Math.max(1, (parseInt(usersEl.value, 10) || 1) + Number(b.dataset.step));
+      calc();
+    }));
+    document.querySelectorAll('[data-quote-plan]').forEach(link => link.addEventListener('click', () => {
+      planEl.value = link.dataset.quotePlan;
       calc();
     }));
     document.getElementById('qSend').addEventListener('click', () => {
@@ -157,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = f.querySelector('textarea[name=mensaje]');
       message.dataset.auto = 'quote';
       message.value =
-        `Solicito cotización:\n- Aplicaciones: ${state.apps.join(', ')}\n- Usuarios: ${state.u}\n- Paquete ${state.tier.name}: ${fmt(packagePrice(state.tier, state.u))} al mes por aplicación\n- Total estimado: ${fmt(state.total)} al mes + IVA`;
+        `Solicito cotización:\n- Aplicaciones: ${state.apps.join(', ')}\n- Usuarios: ${state.u}\n- Paquete ${state.tier.name}: ${fmt(state.tier.price)} al mes por aplicación\n- Total estimado: ${fmt(state.total)} al mes + IVA`;
       f.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => f.querySelector('input[name=nombre]').focus({ preventScroll: true }), 500);
     });
