@@ -12,7 +12,7 @@
  {
   "t": "Precios de las aplicaciones y cómo calcular",
   "k": "precio precios valor cuesta costo cobro tarifa plan planes usuarios mensual cotizar cotizacion total dolares usd",
-  "x": "Cada aplicación se cobra por separado con un precio fijo mensual en dólares (USD) más IVA, según el paquete que cubre a sus usuarios: Básico hasta 5 usuarios USD 79,5 al mes. Profesional hasta 15 usuarios USD 193,5. Enterprise hasta 50 usuarios USD 495. Premium más de 50 usuarios: USD 495 más USD 6,9 por cada usuario sobre 50. Si el equipo crece y supera el paquete, pasa al siguiente. Ejemplos: 10 usuarios de una aplicación = paquete Profesional, USD 193,5 al mes. 2 aplicaciones con 20 usuarios cada una = 2 x USD 495 = USD 990 al mes. 60 usuarios = 495 + 10 x 6,9 = USD 564 al mes. El cotizador del sitio calcula el total combinando aplicaciones: https://integralflex.cl/#cotizar. Surf Big-C es gratuita (uso personal, no empresarial)."
+  "x": "Cada aplicación tiene una tarifa mensual fija en pesos chilenos (CLP) más IVA. Básico: $149.990 hasta 5 usuarios, guía al administrador designado hasta la puesta en marcha. Profesional: $299.990 hasta 20 usuarios, con guía al administrador designado hasta la puesta en marcha. Integración empresarial Business: $399.990 hasta 50 usuarios, adaptaciones a medida, puesta en marcha y validación de operatividad. Integración empresarial ERP: $599.990, integración con el ERP o sistemas existentes de la compañía, adaptación de la aplicación a la empresa, acompañamiento en terreno y asesorías operacionales y de gestión. No se publica un tope de usuarios para ERP. Todos son por aplicación; se puede seleccionar Business o ERP por nivel de servicio aun con menos usuarios. El alcance de adaptaciones e integraciones se valida con el equipo comercial. Ejemplos: 2 aplicaciones Profesional = $599.980 CLP al mes; 2 aplicaciones ERP = $1.199.980 CLP al mes, más IVA. Cotizador: https://integralflex.cl/#cotizar. Surf Big-C es gratuita (uso personal, no empresarial)."
  },
  {
   "t": "Soporte remoto ServiceDesk (servicio)",
@@ -37,12 +37,12 @@
  {
   "t": "Facturación, moneda y formas de pago",
   "k": "factura facturacion pago pagar pesos clp moneda transferencia boleta contrato orden de compra",
-  "x": "IntegralFlex emite factura por el servicio. Los precios se publican en dólares (USD) por paquete mensual de cada aplicación, y se factura y paga en pesos chilenos. Los detalles del contrato u orden de compra se coordinan con el equipo comercial al formalizar: contacto@integralflex.cl o el formulario https://integralflex.cl/#contacto."
+  "x": "IntegralFlex emite factura por el servicio. Las aplicaciones se publican y cotizan con tarifas mensuales fijas en pesos chilenos (CLP), más IVA, por aplicación. El servicio separado de soporte remoto conserva sus tarifas publicadas en USD. Los detalles del contrato u orden de compra se coordinan con el equipo comercial al formalizar: contacto@integralflex.cl o https://integralflex.cl/#contacto."
  },
  {
   "t": "Implementación, capacitación y puesta en marcha",
   "k": "implementacion implementar capacitacion instalacion puesta en marcha cuanto demora migracion datos personalizar servidor propio on premise instalar local infraestructura docker",
-  "x": "Las aplicaciones se entregan solo en la nube (SaaS administrado por IntegralFlex); no se instalan en servidores del cliente. El equipo acompaña la puesta en marcha: carga inicial de datos y usuarios, y capacitación del equipo. Cada aplicación tiene además un manual PDF descargable en su página. Plazos, migración de datos existentes o adaptaciones especiales se definen con el equipo comercial según el caso."
+  "x": "Las aplicaciones se entregan en la nube (SaaS administrado por IntegralFlex). Básico y Profesional incluyen guía al administrador designado hasta la puesta en marcha. Business contempla adaptaciones a medida hasta la puesta en marcha y validación de operatividad. ERP contempla integración con ERP o sistemas existentes, adaptación del sistema a la compañía y acompañamiento en terreno con asesorías operacionales y de gestión. Cada aplicación dispone de un manual descargable. El alcance, plazos y migración de datos se validan con el equipo comercial según el caso."
  },
  {
   "t": "Diseño y desarrollo de páginas web",

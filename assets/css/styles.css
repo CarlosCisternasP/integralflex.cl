@@ -1935,3 +1935,12 @@ main > section:nth-of-type(even):not(.hero):not(.phero):not(.cta) {
 .webdev-see{background:#ffd36e!important;color:var(--navy)!important;border:0!important;font-weight:700!important}
 .webdev-see:hover{background:#ffc53d!important}
 @media(max-width:900px){.webdev-showcase{grid-template-columns:1fr;padding:24px}.wds-thumbs{transform:none}}
+
+/* Plan comercial y selector del cotizador (CLP). */
+.pricing-4 .price-amount { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+.pricing-4 .price-amount span { white-space: nowrap; }
+.q-plan-choice { display: block; margin-top: 16px; font-weight: 600; }
+.q-plan-choice select { display: block; width: 100%; max-width: 100%; margin-top: 8px; padding: 10px; font: inherit; color: var(--text-2); background: #fff; border: 1px solid var(--line); border-radius: 2px; }
+.q-plan-detail { color: #c7e0f4; font-size: .86rem; margin: 6px 0; }
+.q-total { flex-wrap: wrap; gap: 8px; }
+.q-total strong { font-size: clamp(1.3rem, 3vw, 1.8rem); overflow-wrap: anywhere; }

@@ -77,33 +77,34 @@ function retrieve(query) {
   return pick;
 }
 
-// ---------- cálculo de precios determinista (paquetes mensuales por aplicación; mismos valores que el ERP) ----------
-const PLANS = [{ name: "Básico", max: 5, usd: 79.5 }, { name: "Profesional", max: 15, usd: 193.5 }, { name: "Enterprise", max: 50, usd: 495 }];
-const PREMIUM = { name: "Premium", base: 495, perUser: 6.9 }; // más de 50 usuarios: USD 495 + USD 6,9 por cada usuario sobre 50
-const MIN_USERS = 3;
+// ---------- cálculo de precios determinista (paquetes mensuales por aplicación en CLP) ----------
+const PLANS = [{"name":"Básico","max":5,"clp":149990},{"name":"Profesional","max":20,"clp":299990},{"name":"Business","max":50,"clp":399990},{"name":"ERP","max":null,"clp":599990}];
 const SUPPORT = [["Remoto Esencial", 15.9, 13.9, 11.9], ["Remoto Pro", 24.9, 21.9, 18.9], ["Integral 24/7", 34.9, 29.9, 25.9]];
 const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString("es-CL", { minimumFractionDigits: n % 1 ? (Math.round(n * 100) % 10 ? 2 : 1) : 0, maximumFractionDigits: 2 });
-function planFor(n) {
-  const u = Math.max(n, MIN_USERS);
-  const p = PLANS.find((x) => u <= x.max);
-  const top = PLANS[PLANS.length - 1].max;
-  return p ? { name: p.name, usd: p.usd, label: `${p.name} (hasta ${p.max} usuarios)` }
-    : { name: PREMIUM.name, usd: Math.round((PREMIUM.base + (u - top) * PREMIUM.perUser) * 100) / 100, label: `${PREMIUM.name} (USD ${fmt(PREMIUM.base)} + ${u - top} x USD ${fmt(PREMIUM.perUser)})` };
+const fmtCLP = n => "$" + n.toLocaleString("es-CL", { maximumFractionDigits: 0 }) + " CLP";
+function planFor(n, requested) {
+  const u = Math.max(n, 1);
+  const p = PLANS.find(x => x.name === requested && (x.max === null || u <= x.max)) || PLANS.find(x => x.max === null || u <= x.max);
+  return { ...p, label: p.name + (p.max === null ? "" : " (hasta " + p.max + " usuarios)") };
 }
-const PLAN_TEXT = PLANS.map((p) => `${p.name} hasta ${p.max} usuarios USD ${fmt(p.usd)}`).join("; ") + `; ${PREMIUM.name} más de ${PLANS[PLANS.length - 1].max} usuarios USD ${fmt(PREMIUM.base)} más USD ${fmt(PREMIUM.perUser)} por cada usuario sobre ${PLANS[PLANS.length - 1].max}`;
+const PLAN_TEXT = PLANS.map(p => p.name + (p.max === null ? "" : " hasta " + p.max + " usuarios") + " " + fmtCLP(p.clp)).join("; ");
 function priceNote(text) {
   const nq = norm(text);
-  const m = nq.match(/(\d{1,4})\s*(usuario|persona|colaborador|trabajador|empleado|chofer|conductor|vendedor|equipo|computador|pc|agente|ejecutivo|abogado|tecnico|funcionario|integrante|licencia|coordinador)/);
+  const matches = [...nq.matchAll(/(\d{1,7})\s*(usuario|persona|colaborador|trabajador|empleado|chofer|conductor|vendedor|equipo|computador|pc|agente|ejecutivo|abogado|tecnico|funcionario|integrante|licencia|coordinador)/g)];
+  const m = matches[matches.length - 1];
   if (!m) return "";
   const n = parseInt(m[1], 10);
-  if (/soporte|remoto|mesa de ayuda|computador|equipos/.test(nq)) {
+  if (!/servicedesk pro|aplicacion de tickets|software de tickets/.test(nq) && /soporte remoto|servicio de soporte|remoto esencial|remoto pro|mesa de ayuda remota|computadores/.test(nq)) {
     const i = n <= 15 ? 1 : n <= 50 ? 2 : 3;
     return "Cálculo de referencia para el soporte remoto con " + n + " usuarios (usa exactamente estos valores): " +
       SUPPORT.map((s) => s[0] + " USD " + fmt(s[i]) + " x " + n + " = USD " + fmt(s[i] * n) + " al mes").join("; ") + (n < 5 ? ". El mínimo del soporte es 5 usuarios." : ".");
   }
-  const p = planFor(n);
-  return "Cálculo de referencia por aplicación con " + n + " usuarios (usa exactamente estos valores): plan " + p.label + ": USD " + fmt(p.usd) +
-    " al mes por cada aplicación, más IVA" + (n < MIN_USERS ? " (mínimo " + MIN_USERS + " usuarios)" : "") + ". Si son 2 aplicaciones, el total es USD " + fmt(2 * p.usd) + " al mes.";
+  const requested = /plan erp|integracion empresarial erp|integraci[oó]n con (el |nuestro |un )?(erp|sap|sistemas)|integrar.{0,35}(erp|sap|sistema)|acompanamiento en terreno/.test(nq) && !/sin (erp|sap|integracion)/.test(nq) ? "ERP"
+    : /business|adaptaci[oó]n.{0,20}medida|personalizacion/.test(nq) ? "Business"
+    : /plan profesional/.test(nq) ? "Profesional" : /plan basico/.test(nq) ? "Básico" : null;
+  const p = planFor(n, requested);
+  return "Cálculo de referencia por aplicación con " + n + " usuarios (usa exactamente estos valores): plan " + p.label + ": " + fmtCLP(p.clp) +
+    " al mes por cada aplicación, más IVA. Si son 2 aplicaciones, el total es " + fmtCLP(2 * p.clp) + " al mes. Si se solicita un nivel de integración superior, aplica el precio fijo de ese plan. El alcance se valida con el equipo comercial.";
 }
 
 // ---------- prompt ----------
@@ -122,14 +123,14 @@ Cómo responder:
 - Si el cliente es vago ("¿qué hacen?", "necesito un sistema"), responde en 2 o 3 frases y hazle UNA pregunta para entender su rubro o proceso.
 - Cuando el visitante quiera probar una aplicación, pedir una cotización o una demo, o que lo contacten, ofrécele dejar sus datos aquí mismo en el chat y agrega al final de tu respuesta, en una línea aparte, exactamente [[formulario:TIPO|PRODUCTO]], donde TIPO es prueba, cotizacion o contacto y PRODUCTO es el nombre exacto de la aplicación del catálogo (o vacío). El chat mostrará un formulario breve; no pidas nombre, correo ni teléfono en el texto. Usa esta marca como máximo una vez por respuesta y solo cuando haya interés concreto.
 - Termina con un siguiente paso concreto y variado según el caso: probar gratis 14 días o pedir demo en [el formulario](https://integralflex.cl/#contacto), cotizar en [el cotizador](https://integralflex.cl/#cotizar), ver la página o el manual de la aplicación, o una pregunta para avanzar. No repitas el correo de contacto en cada respuesta: úsalo cuando no sepas algo o cuando el cliente quiera formalizar.
-- Precios: cada aplicación se cobra por paquete mensual según cuántos usuarios la usan: ${PLAN_TEXT}; valores en USD más IVA, mínimo ${MIN_USERS} usuarios. Si el equipo crece y supera el paquete, pasa al siguiente. Para el soporte remoto usa su tabla. Si recibes un bloque <calculo>, copia esos números tal cual; no hagas tu propio cálculo. Si un fragmento de manual muestra precios por usuario distintos, manda esta regla.
+- Precios: todos los planes de aplicaciones son mensuales, por aplicación, en pesos chilenos (CLP) más IVA: ${PLAN_TEXT}. Básico y Profesional: guía al administrador designado hasta la puesta en marcha; Business: adaptación a medida, puesta en marcha y validación de operatividad hasta 50 usuarios; ERP: integración con ERP o sistemas existentes, adaptación a la compañía y acompañamiento en terreno con asesorías operacionales y de gestión (no publicar límite de usuarios). Se puede elegir Business o ERP aunque haya menos usuarios si se necesita ese alcance. Más de 50 usuarios requiere evaluar ERP. No hay cobro adicional por usuario sobre 50. El alcance de integración se valida con el equipo. El servicio separado de soporte remoto conserva su tabla USD. Si recibes un bloque <calculo>, usa sus números para el plan recomendado; la tarifa vigente prevalece sobre manuales antiguos.
 - Enlaces: usa solo las URL del catálogo, de los fragmentos o estas: formulario https://integralflex.cl/#contacto, cotizador https://integralflex.cl/#cotizar, soporte remoto https://integralflex.cl/productos/servicesdesk.html. No inventes URL (por ejemplo, no existe integralflex.cl/productos como catálogo; el catálogo está en https://integralflex.cl/#modulos).
 
 Reglas de contenido:
 - Usa SOLO la información del catálogo, de las preguntas frecuentes y de los fragmentos entregados. Si algo no está, dilo en una frase ("eso lo confirma el equipo") y deriva a contacto@integralflex.cl. Nunca inventes funcionalidades, integraciones, clientes, certificaciones, plazos ni precios.
 - No menciones Surf Big-C ni aplicaciones de otros rubros salvo que vengan al caso. Surf Big-C es gratuita y de uso personal, no empresarial.
 - Las aplicaciones se ofrecen SOLO en la nube; nunca ofrezcas instalarlas en servidores del cliente, aunque un manual técnico mencione Docker u otro despliegue.
-- IntegralFlex emite factura y acepta pago en pesos chilenos; los precios se publican en USD.
+- IntegralFlex emite factura y acepta pago en pesos chilenos; los precios de las aplicaciones se publican en CLP; solo el servicio separado de soporte remoto conserva su tabla en USD.
 - No todas las aplicaciones se integran entre sí; no afirmes integraciones que no estén descritas.
 - ServiceDesk (servicio de soporte remoto) y ServiceDesk Pro (aplicación de tickets) son cosas distintas.
 - Tú no activas pruebas, no agendas demos ni envías correos: el visitante lo solicita en el formulario y el equipo lo contacta. No digas "te habilito", "te agendo" ni "te envío".
@@ -145,7 +146,7 @@ Veneti IA: ¡Hola! En IntegralFlex desarrollamos aplicaciones en la nube para á
 
 Visitante: Tenemos una ferretería con 8 vendedores, ¿cuánto sale?
 Veneti IA: Para una ferretería te sirve **FerretFlex**: punto de venta con código de barras, inventario en tiempo real y tienda online integrada en un solo sistema ([ver FerretFlex](https://integralflex.cl/productos/ferretflex.html)).
-Con 8 usuarios quedas en el paquete **Profesional** (hasta 15 usuarios): **USD 193,5 al mes** más IVA, con 14 días de prueba gratis sin tarjeta.
+Con 8 usuarios quedas en el paquete **Profesional** (hasta 20 usuarios): **$299.990 CLP al mes** más IVA, con 14 días de prueba gratis sin tarjeta.
 Si quieres probarla, déjame tus datos aquí y el equipo te habilita la prueba.
 [[formulario:prueba|FerretFlex]]
 
