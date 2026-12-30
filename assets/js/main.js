@@ -101,8 +101,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const fmt = n => '$' + n.toLocaleString('es-CL', { maximumFractionDigits: 0 }) + ' CLP';
     const state = {};
     // Las fichas enlazan al cotizador con un slug conocido. Sin slug válido se mantiene la selección habitual.
-    const quoteProducts = {"logisdesk":"LogistiDesk Pro","certidesk":"DocumentDesk","crmdesk-pro":"CRMDesk Pro","respelcore":"RespelCore","protocol-controller":"Protocol Controller","transportflex":"TransportFlex","labdesk-pro":"LabDesk Pro","serviceflex":"ServiceDesk Pro","automateflex":"ApprovalDesk Pro","cuentaclara":"Rindex Pro","hotelflex":"PMS-HotelFlex","ferretflex":"FerretFlex","flexmarket":"FlexMarket Chile","legalflex":"LegalFlex","fishcool":"FishCool","marketflex":"MarketFlex"};
+    const quoteProducts = {"logisdesk":"LogistiDesk Pro","certidesk":"DocumentDesk","crmdesk-pro":"CRMDesk Pro","respelcore":"RespelCore","protocol-controller":"Protocol Controller","transportflex":"TransportFlex","labdesk-pro":"LabDesk Pro","serviceflex":"ServiceDesk Pro","automateflex":"ApprovalDesk Pro","cuentaclara":"Rindex Pro","ferretflex":"FerretFlex","flexmarket":"FlexMarket Chile","legalflex":"LegalFlex","fishcool":"FishCool","marketflex":"MarketFlex"};
     const slug = new URLSearchParams(location.search).get('cotiza');
+    if (slug === "hotelflex") { location.replace("/productos/hotelflex#planes-hotel"); return; }
     const selectedProduct = Object.prototype.hasOwnProperty.call(quoteProducts, slug) ? quoteProducts[slug] : null;
     const appInputs = [...quote.querySelectorAll('input[name=qapp]')];
     if (selectedProduct && appInputs.some(input => input.value === selectedProduct)) {
