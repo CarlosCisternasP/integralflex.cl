@@ -50,7 +50,7 @@
         <div class="phero-panel reveal">
           <div class="window-card">
             <div class="window-dots"><span></span><span></span><span></span></div>
-            <img src="../assets/img/capturas/fm-pantalla.jpg" alt="Pantalla de karaoke de FlexMusic en un local" width="1366" height="820" style="display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 14px;" />
+            <img src="../assets/img/capturas/fm2-pantalla.jpg" alt="Pantalla de karaoke de FlexMusic en un local" width="1366" height="552" style="display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 14px;" />
             <h3 class="phero-panel-title">FlexMusic Karaoke</h3>
             <p class="phero-panel-sub">Para bares, pubs y restaurantes · IntegralFlex Suites</p>
           </div>
@@ -216,50 +216,198 @@
       </div>
     </section>
 
+    <style>
+      .fm-screens { display: grid; gap: 40px; }
+      .fm-screen { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: center; background: var(--surface, #fff); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--depth-4); padding: 28px; }
+      .fm-screen.fm-flip .fm-shot { order: 2; }
+      .fm-shot { margin: 0; display: flex; justify-content: center; align-items: center; background: #0b0d14; border-radius: var(--radius-sm); padding: 16px; }
+      .fm-shot a { display: block; line-height: 0; }
+      .fm-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; box-shadow: var(--depth-8); }
+      .fm-shot.fm-phone img { max-height: 620px; width: auto; }
+      .fm-shot.fm-panel img { max-height: 560px; width: auto; }
+      .fm-copy .fm-kicker { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-rose); margin-bottom: 6px; }
+      .fm-copy h3 { margin: 0 0 10px; font-size: 1.35rem; }
+      .fm-copy p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; }
+      .fm-copy ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.55; }
+      .fm-copy li { margin-bottom: 6px; }
+      .fm-copy li strong { color: var(--text); }
+      @media (max-width: 900px) {
+        .fm-screen { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
+        .fm-screen.fm-flip .fm-shot { order: 0; }
+        .fm-shot.fm-phone img { max-height: 520px; }
+      }
+    </style>
+
     <section class="benefits" id="capturas">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-pill">CAPTURAS</span>
-          <h2>Así se ve FlexMusic en un local</h2>
+          <span class="section-pill">PANTALLA POR PANTALLA</span>
+          <h2>Qué hace cada pantalla de FlexMusic</h2>
+          <p>Un recorrido por lo que ve el público, lo que maneja el animador y lo que usa el equipo del local durante la noche.</p>
         </div>
-        <p class="shot-note reveal">Pantallas reales de un local de karaoke en Viña del Mar que usa FlexMusic. Los códigos QR propios del local fueron difuminados.</p>
-        <div class="shot-gallery">
-          <figure class="shot reveal shot-wide">
-            <a href="../assets/img/capturas/fm-pantalla.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-pantalla.jpg" alt="FlexMusic: pantalla grande del local entre canciones" loading="lazy" width="1366" height="820"></a>
-            <figcaption><strong>Pantalla grande del local</strong>Entre canciones muestra el logo del local, la hora, el QR para pedir canciones y sacarse una selfie, los próximos turnos, la batalla de mesas y la votación en vivo.</figcaption>
-          </figure>
-          <figure class="shot reveal">
-            <a href="../assets/img/capturas/fm-karaoke.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-karaoke.jpg" alt="FlexMusic: Zona Karaoke con catálogo por listas" loading="lazy" width="1366" height="820"></a>
-            <figcaption><strong>Zona Karaoke</strong>Más de 300 canciones listas en 13 listas, como «Para prender la fiesta», «Hecho en Chile» o «Duetos», con búsqueda por género, década y en YouTube.</figcaption>
-          </figure>
-          <figure class="shot reveal">
-            <a href="../assets/img/capturas/fm-monitor.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-monitor.jpg" alt="FlexMusic: Panel del monitor" loading="lazy" width="1366" height="820"></a>
-            <figcaption><strong>Panel del monitor</strong>Pedidos del público, lo que está en pantalla, agregar turnos, mensajes rápidos, aplausómetro, efectos y QR para imprimir en las mesas.</figcaption>
-          </figure>
-          <figure class="shot reveal shot-wide">
-            <a href="../assets/img/capturas/fm-promociones.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-promociones.jpg" alt="FlexMusic: ofertas y promociones del local" loading="lazy" width="1366" height="820"></a>
-            <figcaption><strong>Ofertas y promociones</strong>Cada promo con foto, precio normal y de oferta, cantidad y duración. Se marca la que va en pantalla y se registra cada unidad vendida.</figcaption>
-          </figure>
-          <figure class="shot reveal shot-free">
-            <a href="../assets/img/capturas/fm-batalla-reservas.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-batalla-reservas.jpg" alt="FlexMusic: batalla de mesas y reservas en el plano del salón" loading="lazy" width="492" height="788"></a>
-            <figcaption><strong>Batalla de mesas y reservas</strong>El premio y los puntajes de la batalla, y el plano del salón con el estado de cada mesa para hoy y mañana.</figcaption>
-          </figure>
-          <figure class="shot reveal shot-free">
-            <a href="../assets/img/capturas/fm-mesa-carta.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-mesa-carta.jpg" alt="FlexMusic: carta en el celular desde el QR de la mesa" loading="lazy" width="500" height="900"></a>
-            <figcaption><strong>Pedir desde la mesa</strong>Lo que ve el cliente al escanear el QR de su mesa: la carta por categorías, llamar al garzón, pedir la cuenta y unirse al Club VIP.</figcaption>
-          </figure>
-          <figure class="shot reveal shot-free">
-            <a href="../assets/img/capturas/fm-votacion.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-votacion.jpg" alt="FlexMusic: votación de cantantes en el celular" loading="lazy" width="500" height="545"></a>
-            <figcaption><strong>Vota por tu cantante</strong>Un voto por persona, con premio para el más votado, selfie con los efectos de la noche y acceso a reservar mesa.</figcaption>
-          </figure>
-          <figure class="shot reveal shot-free">
-            <a href="../assets/img/capturas/fm-reservar.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-reservar.jpg" alt="FlexMusic: reserva de mesa en el plano del salón" loading="lazy" width="500" height="900"></a>
-            <figcaption><strong>Reserva tu mesa</strong>El cliente elige el día, cuántas personas vienen y su mesa en el plano del salón, cerca de la pantalla del karaoke.</figcaption>
-          </figure>
-          <figure class="shot reveal shot-free shot-wide">
-            <a href="../assets/img/capturas/fm-cocina-bar-garzon.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm-cocina-bar-garzon.jpg" alt="FlexMusic: pedidos desde la mesa a cocina, bar y garzones" loading="lazy" width="998" height="296"></a>
-            <figcaption><strong>Cocina, bar y garzones</strong>Los pedidos de las mesas llegan a la pantalla de cocina o del bar, y cada garzón recibe los avisos de sus mesas en el celular.</figcaption>
-          </figure>
+        <p class="shot-note reveal">Pantallas reales de FlexMusic. El nombre, el logo y los códigos QR se reemplazaron por los de un local de ejemplo, «Tu Local Karaoke Bar».</p>
+        <div class="fm-screens">
+
+          <article class="fm-screen reveal">
+            <figure class="fm-shot">
+              <a href="../assets/img/capturas/fm2-pantalla.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-pantalla.jpg" alt="FlexMusic: pantalla grande del local entre canciones" loading="lazy" width="1366" height="552"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">La ve todo el local</span>
+              <h3>Pantalla grande del karaoke</h3>
+              <p>Es la pantalla que se conecta al televisor o proyector. Entre canciones muestra la pantalla de espera, y mientras alguien canta muestra el video con la letra.</p>
+              <ul>
+                <li><strong>Marca del local:</strong> logo, nombre y la hora en grande.</li>
+                <li><strong>QR para el público:</strong> para pedir canciones y sacarse una selfie, sin descargar nada.</li>
+                <li><strong>Próximos turnos:</strong> quién canta después, para que nadie pregunte.</li>
+                <li><strong>Batalla de mesas y votación:</strong> puntajes y votos en vivo para que todos participen.</li>
+                <li><strong>Ofertas y mensajes:</strong> aquí aparecen las promos con su QR, los saludos de cumpleaños y los avisos del animador.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen fm-flip reveal">
+            <figure class="fm-shot">
+              <a href="../assets/img/capturas/fm2-karaoke.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-karaoke.jpg" alt="FlexMusic: Zona Karaoke con catálogo por listas" loading="lazy" width="1048" height="648"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">Para el animador</span>
+              <h3>Zona Karaoke</h3>
+              <p>Desde aquí se elige qué se canta y quién lo canta. Es el punto de partida de la noche.</p>
+              <ul>
+                <li><strong>¿Quién canta?:</strong> escribe el nombre del cantante o elige uno que ya cantó.</li>
+                <li><strong>Catálogo listo:</strong> 326 canciones en 13 listas, como «Para prender la fiesta», «Hecho en Chile» o «Duetos», y búsqueda por género o década.</li>
+                <li><strong>+ Turno o Cantar:</strong> agrega la canción a la lista de espera o la pone de inmediato.</li>
+                <li><strong>¿No está?:</strong> se busca la versión karaoke en YouTube.</li>
+                <li><strong>Abrir pantalla pública y Promociones:</strong> accesos directos a la pantalla grande y a las ofertas.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen reveal">
+            <figure class="fm-shot">
+              <a href="../assets/img/capturas/fm2-monitor.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-monitor.jpg" alt="FlexMusic: Panel del monitor" loading="lazy" width="1048" height="654"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">En la tablet o el celular</span>
+              <h3>Panel del monitor</h3>
+              <p>El control remoto de la noche. Se abre en otro equipo, así nada de esto se ve en la pantalla grande, y cada cambio aparece allá al instante.</p>
+              <ul>
+                <li><strong>Pedidos del público:</strong> las canciones que piden por QR llegan aquí para aprobarlas.</li>
+                <li><strong>Ahora en pantalla:</strong> anterior, reproducir, siguiente cantante, foto del cantante y volumen.</li>
+                <li><strong>Agregar turno:</strong> anota a alguien a mano y marca si está de cumpleaños.</li>
+                <li><strong>Mensajes a la pantalla:</strong> «¡Última ronda!», «¡Happy hour ahora!» o uno propio, con su duración.</li>
+                <li><strong>Animación:</strong> aplausómetro, efectos, pantalla de espera y QR para imprimir en las mesas.</li>
+                <li><strong>Más abajo:</strong> ruleta, votación, batalla de mesas, reservas y ofertas, en el mismo panel.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen fm-flip reveal">
+            <figure class="fm-shot fm-panel">
+              <a href="../assets/img/capturas/fm2-promociones.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-promociones.jpg" alt="FlexMusic: ofertas y promociones" loading="lazy" width="512" height="548"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">Lo que más vende</span>
+              <h3>Ofertas y promociones</h3>
+              <p>Las promos guardadas del local, listas para ponerlas en pantalla en el momento justo.</p>
+              <ul>
+                <li><strong>Cada promo:</strong> foto, precio de oferta, precio normal tachado y cantidad disponible.</li>
+                <li><strong>Duración:</strong> de 15 minutos a toda la noche; al terminar el tiempo o agotarse, sale de la pantalla.</li>
+                <li><strong>Poner en pantalla:</strong> se marca con el ✓ y aparece en la pantalla grande con su QR.</li>
+                <li><strong>Ventas:</strong> los pedidos por QR se cuentan solos, y en la barra se toca «✓ Vendida» por cada unidad.</li>
+                <li><strong>Ofertas del día:</strong> el registro de lo que se ofreció y vendió esa noche.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen reveal">
+            <figure class="fm-shot fm-panel">
+              <a href="../assets/img/capturas/fm2-batalla.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-batalla.jpg" alt="FlexMusic: batalla de mesas" loading="lazy" width="482" height="260"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">Competencia entre mesas</span>
+              <h3>Batalla de mesas</h3>
+              <p>Convierte la noche en un juego: cada mesa suma puntos y la ganadora se lleva el premio que define el local.</p>
+              <ul>
+                <li><strong>Puntos:</strong> 3 por cada promo, 1 por cada canción y 1 por cada voto.</li>
+                <li><strong>Premio:</strong> el local escribe qué gana la mesa, por ejemplo una ronda de shots.</li>
+                <li><strong>En vivo:</strong> el ranking sale en la pantalla grande y en los celulares.</li>
+                <li><strong>Al final:</strong> «Mostrar ganador en la pantalla» y «Reiniciar puntos» para la noche siguiente.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen fm-flip reveal">
+            <figure class="fm-shot fm-phone">
+              <a href="../assets/img/capturas/fm2-mesa-carta.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-mesa-carta.jpg" alt="FlexMusic: carta en el celular desde el QR de la mesa" loading="lazy" width="500" height="900"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">En el celular del cliente</span>
+              <h3>Pedir desde la mesa</h3>
+              <p>Lo que ve el cliente al escanear el QR de su mesa. No necesita descargar nada ni crear una cuenta.</p>
+              <ul>
+                <li><strong>Su mesa identificada:</strong> el pedido llega con el número de mesa.</li>
+                <li><strong>Llamar al garzón y pedir la cuenta:</strong> con un toque, y el garzón recibe el aviso en su celular.</li>
+                <li><strong>La carta por categorías:</strong> comida, para picar, postres, cervezas, cócteles y más, con precios.</li>
+                <li><strong>Botón +:</strong> agrega productos; los platos van a cocina y los tragos al bar.</li>
+                <li><strong>Club VIP:</strong> el cliente deja su correo para recibir promociones, si quiere.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen reveal">
+            <figure class="fm-shot fm-phone">
+              <a href="../assets/img/capturas/fm2-votacion.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-votacion.jpg" alt="FlexMusic: votación de cantantes en el celular" loading="lazy" width="500" height="545"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">En el celular del cliente</span>
+              <h3>Vota por tu cantante</h3>
+              <p>El público elige al mejor cantante de la noche desde su celular.</p>
+              <ul>
+                <li><strong>Un voto por persona:</strong> y no se puede cambiar, para que sea justo.</li>
+                <li><strong>Premio:</strong> el más votado se lleva lo que define el local.</li>
+                <li><strong>Resultados en vivo:</strong> se ven en la pantalla grande mientras votan.</li>
+                <li><strong>Selfie con tu mesa:</strong> foto con los efectos de la noche, para descargar y compartir.</li>
+                <li><strong>Reserva tu mesa:</strong> acceso directo para volver otro día.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen fm-flip reveal">
+            <figure class="fm-shot fm-phone">
+              <a href="../assets/img/capturas/fm2-reservar.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-reservar.jpg" alt="FlexMusic: reserva de mesa en el plano del salón" loading="lazy" width="500" height="900"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">En el celular del cliente</span>
+              <h3>Reserva tu mesa</h3>
+              <p>El cliente reserva en tres pasos y ve exactamente dónde se va a sentar.</p>
+              <ul>
+                <li><strong>¿Qué día vienes?:</strong> hoy o los próximos días; el local define hasta qué hora recibe reservas del día.</li>
+                <li><strong>¿Cuántas personas?:</strong> para ofrecer solo las mesas que sirven.</li>
+                <li><strong>Elige tu mesa:</strong> en el plano del salón, con la ubicación de la pantalla del karaoke.</li>
+                <li><strong>En el panel:</strong> el local ve cada reserva por confirmar, confirmada, llegada o sin llegar.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fm-screen reveal">
+            <figure class="fm-shot">
+              <a href="../assets/img/capturas/fm2-cocina-bar-garzon.jpg" target="_blank" rel="noopener"><img src="../assets/img/capturas/fm2-cocina-bar-garzon.jpg" alt="FlexMusic: pedidos desde la mesa a cocina, bar y garzones" loading="lazy" width="998" height="296"></a>
+            </figure>
+            <div class="fm-copy">
+              <span class="fm-kicker">Para el equipo del local</span>
+              <h3>Cocina, bar y garzones</h3>
+              <p>La configuración de los pedidos desde la mesa, en «Mi local › Carta y pedidos».</p>
+              <ul>
+                <li><strong>Recibir pedidos desde las mesas:</strong> se activa o desactiva con un clic.</li>
+                <li><strong>Pantallas por estación:</strong> cocina y bar en una tablet, garzones en su celular, cada uno con su cuenta.</li>
+                <li><strong>Avisos:</strong> suena cuando llega una comanda y el garzón recibe un aviso cuando está lista.</li>
+                <li><strong>QR de las mesas:</strong> se imprimen todos de una vez, y se puede ver cómo lo verá el cliente.</li>
+              </ul>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
