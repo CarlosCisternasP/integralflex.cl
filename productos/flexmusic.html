@@ -220,6 +220,8 @@
       .fm-screens { display: grid; gap: 40px; }
       .fm-screen { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: center; background: var(--surface, #fff); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--depth-4); padding: 28px; }
       .fm-screen.fm-flip .fm-shot { order: 2; }
+      .fm-screen.fm-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+      .fm-screen:has(.fm-phone), .fm-screen:has(.fm-panel) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .fm-shot { margin: 0; display: flex; justify-content: center; align-items: center; background: #0b0d14; border-radius: var(--radius-sm); padding: 16px; }
       .fm-shot a { display: block; line-height: 0; }
       .fm-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; box-shadow: var(--depth-8); }
@@ -232,7 +234,7 @@
       .fm-copy li { margin-bottom: 6px; }
       .fm-copy li strong { color: var(--text); }
       @media (max-width: 900px) {
-        .fm-screen { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
+        .fm-screen, .fm-screen.fm-flip, .fm-screen:has(.fm-phone), .fm-screen:has(.fm-panel) { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
         .fm-screen.fm-flip .fm-shot { order: 0; }
         .fm-shot.fm-phone img { max-height: 520px; }
       }
