@@ -4,7 +4,7 @@
   const id = 'G-BFXPQZTX0B';
   const key = 'ifx-analytics-choice-v1';
   const disableKey = 'ga-disable-' + id;
-  const allowed = /^(\/|\/index\.html|\/(?:productos|servicios)\/[a-z0-9/-]+(?:\.html)?)$/;
+  const allowed = /^(\/|\/index\.html|\/(?:productos|servicios|hotelflex)\/[a-z0-9/-]+(?:\.html)?)$/;
   if (location.protocol !== 'https:' ||
       !['integralflex.cl', 'www.integralflex.cl'].includes(location.hostname) ||
       !allowed.test(location.pathname)) return;
@@ -56,6 +56,34 @@
     };
   }
   function sendPageView() { gtag('event', 'page_view', { send_to: id, ...pageContext() }); }
+  // Conversiones: solo se envían con la analítica aceptada. No incluyen datos del formulario.
+  function sendEvent(name, params) {
+    if (!started || choice !== 'yes') return;
+    gtag('event', name, { send_to: id, page_location: location.origin + location.pathname, ...params });
+  }
+  function appFromPath() {
+    const m = location.pathname.match(/^\/(?:productos|hotelflex)\/([a-z0-9-]+)/);
+    return m ? (location.pathname.startsWith('/hotelflex/') ? 'hotelflex' : m[1]) : 'sitio';
+  }
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch (_) { return; }
+    if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') {
+      sendEvent('contacto_whatsapp', { app: appFromPath() });
+    } else if (url.protocol === 'mailto:') {
+      sendEvent('contacto_correo', { app: appFromPath() });
+    } else if (url.origin === location.origin && url.searchParams.get('prueba')) {
+      sendEvent('clic_prueba', { app: url.searchParams.get('prueba') });
+    } else if (url.hostname === 'flexmusic.netlify.app') {
+      sendEvent('clic_prueba', { app: 'flexmusic' });
+    }
+  }, true);
+  window.addEventListener('ifx-lead', (e) => {
+    const d = (e && e.detail) || {};
+    sendEvent('generate_lead', { tipo: String(d.tipo || 'contacto').slice(0, 40), app: String(d.producto || '').slice(0, 60) });
+  });
   function eraseAnalyticsCookies() {
     document.cookie.split(';').forEach(part => {
       const name = part.trim().split('=')[0];

@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? '✓ Solicitud recibida. Crearemos tu contacto y te enviaremos por correo el acceso a tu versión de prueba.'
             : '✓ Mensaje enviado. Te contactaremos pronto.';
           status.classList.add('ok');
+          try { window.dispatchEvent(new CustomEvent('ifx-lead', { detail: { tipo: data.tipo || 'contacto', producto: data.producto || '' } })); } catch (_) {}
           form.reset();
           delete form.dataset.intent;
           retryPayload = retryId = '';
